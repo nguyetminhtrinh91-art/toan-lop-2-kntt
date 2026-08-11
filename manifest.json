@@ -1,0 +1,19 @@
+{
+  "name": "Đảo Toán Học — Toán lớp 2 (Kết nối tri thức)",
+  "short_name": "Đảo Toán Học",
+  "description": "Lộ trình học Toán lớp 2 cả năm (Tập 1 + Tập 2), Kết nối tri thức với cuộc sống.",
+  "id": "/",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#F2F7FF",
+  "theme_color": "#FF7A45",
+  "lang": "vi",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

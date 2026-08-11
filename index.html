@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Đảo Toán Học — Toán 2 (Kết nối tri thức) — Cả năm</title>
+<meta name="description" content="Lộ trình học Toán lớp 2 cả năm (Tập 1 + Tập 2), Kết nối tri thức với cuộc sống.">
+
+<!-- ===== Cài đặt PWA (dùng như app trên điện thoại) ===== -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FF7A45">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Đảo Toán Học">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+<style>
+:root{
+  --bg:#F2F7FF; --card:#FFFFFF; --ink:#2B3A55; --ink-soft:#6B7A99;
+  --cam:#FF7A45; --cam-dam:#E85F2B; --xanh:#29B573; --xanh-nhat:#E3F7ED;
+  --do:#F0616D; --do-nhat:#FDECEE; --sao:#FFC531; --tim:#8B6FE8;
+  --bien:#BFE3FF; --r:22px; --shadow:0 6px 18px rgba(43,58,85,.10);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  font-size:18px; line-height:1.55; min-height:100vh;
+}
+button{font-family:inherit;}
+.screen{display:none; max-width:760px; margin:0 auto; padding:16px 16px 90px;}
+.screen.active{display:block; animation:fadeIn .3s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;}}
+
+/* ===== Thanh trên ===== */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;}
+.topbar .hello{font-size:1.05rem;font-weight:700;}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border-radius:999px;
+  padding:7px 14px;font-weight:800;box-shadow:var(--shadow);font-size:1rem;}
+.chip.sao{color:#B07E00;}
+.chip.streak{color:#D9542B;}
+.btn-back{background:var(--card);border:none;border-radius:999px;padding:9px 16px;font-size:1rem;
+  font-weight:700;color:var(--ink);box-shadow:var(--shadow);cursor:pointer;}
+.btn-back:active{transform:scale(.96);}
+
+/* ===== Bản đồ đảo ===== */
+.map-title{text-align:center;margin:6px 0 2px;font-size:1.5rem;font-weight:900;letter-spacing:.3px;}
+.map-sub{text-align:center;color:var(--ink-soft);margin:0 0 18px;font-size:.98rem;}
+.island-list{display:flex;flex-direction:column;gap:14px;position:relative;}
+.island{position:relative;display:flex;align-items:center;gap:14px;background:var(--card);
+  border-radius:var(--r);padding:16px;box-shadow:var(--shadow);border:none;cursor:pointer;
+  text-align:left;width:100%;transition:transform .15s;}
+.island:active{transform:scale(.98);}
+.island .icon{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:2rem;flex-shrink:0;}
+.island .info{flex:1;min-width:0;}
+.island .ten{font-weight:800;font-size:1.08rem;}
+.island .mota{color:var(--ink-soft);font-size:.9rem;margin-top:2px;}
+.island .tiendo{margin-top:8px;height:10px;border-radius:6px;background:#EDF1F8;overflow:hidden;}
+.island .tiendo i{display:block;height:100%;border-radius:6px;background:var(--xanh);transition:width .4s;}
+.island .stars{font-size:.9rem;font-weight:800;color:#B07E00;white-space:nowrap;}
+.home-actions{display:flex;gap:12px;margin:18px 0 8px;}
+.big-action{flex:1;border:none;border-radius:var(--r);padding:16px 12px;font-size:1.02rem;font-weight:800;
+  cursor:pointer;box-shadow:var(--shadow);color:#fff;}
+.big-action.on{background:var(--tim);}
+.big-action.ph{background:#5B8DEF;}
+.big-action:active{transform:scale(.97);}
+.mascot-bubble{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:var(--r);
+  padding:14px 16px;box-shadow:var(--shadow);margin-bottom:16px;}
+.mascot-bubble .fox{font-size:2.2rem;line-height:1;}
+.mascot-bubble p{margin:0;font-size:1rem;}
+
+/* ===== Danh sách bài học ===== */
+.topic-head{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:var(--r);
+  padding:16px;box-shadow:var(--shadow);margin-bottom:16px;}
+.topic-head .icon{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.9rem;}
+.topic-head h2{margin:0;font-size:1.2rem;}
+.lesson-list{display:flex;flex-direction:column;gap:12px;}
+.lesson{display:flex;align-items:center;gap:12px;background:var(--card);border:none;border-radius:18px;
+  padding:14px 16px;box-shadow:var(--shadow);cursor:pointer;text-align:left;width:100%;}
+.lesson:active{transform:scale(.98);}
+.lesson .num{width:40px;height:40px;border-radius:50%;background:var(--bien);display:flex;align-items:center;
+  justify-content:center;font-weight:900;flex-shrink:0;}
+.lesson.done .num{background:var(--xanh-nhat);color:var(--xanh);}
+.lesson .ten{flex:1;font-weight:700;font-size:1rem;}
+.lesson .tick{font-size:1.2rem;}
+
+/* ===== Bài học: lý thuyết + luyện tập ===== */
+.tabbar{display:flex;gap:10px;margin-bottom:14px;}
+.tab{flex:1;border:none;border-radius:999px;padding:12px;font-size:1rem;font-weight:800;cursor:pointer;
+  background:var(--card);color:var(--ink-soft);box-shadow:var(--shadow);}
+.tab.active{background:var(--cam);color:#fff;}
+.theory{background:var(--card);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);}
+.theory h3{margin:0 0 10px;font-size:1.15rem;}
+.theory p{margin:0 0 12px;}
+.theory .vd{background:#FFF6EC;border-radius:14px;padding:12px 14px;margin:12px 0;font-size:1rem;}
+.theory .meo{background:#EEF4FF;border-radius:14px;padding:12px 14px;margin:12px 0;font-size:.92rem;color:#3A5488;}
+.theory .meo b{color:#2D4370;}
+.btn-start{display:block;width:100%;margin-top:16px;border:none;border-radius:var(--r);padding:16px;
+  font-size:1.1rem;font-weight:900;background:var(--cam);color:#fff;cursor:pointer;box-shadow:var(--shadow);}
+.btn-start:active{transform:scale(.97);}
+
+/* ===== Quiz ===== */
+.quiz-progress{display:flex;gap:6px;margin-bottom:14px;}
+.quiz-progress i{flex:1;height:10px;border-radius:6px;background:#E3EAF6;}
+.quiz-progress i.dung{background:var(--xanh);}
+.quiz-progress i.dang{background:var(--sao);}
+.qcard{background:var(--card);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);text-align:center;}
+.qtext{font-size:1.22rem;font-weight:800;margin:0 0 6px;}
+.qvisual{margin:14px auto;display:flex;justify-content:center;}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;}
+.ans{border:3px solid #E3EAF6;background:#fff;border-radius:18px;padding:16px 10px;font-size:1.25rem;
+  font-weight:900;color:var(--ink);cursor:pointer;transition:all .12s;min-height:60px;}
+.ans:active{transform:scale(.96);}
+.ans.dung{border-color:var(--xanh);background:var(--xanh-nhat);color:var(--xanh);}
+.ans.sai{border-color:var(--do);background:var(--do-nhat);color:var(--do);animation:lac .3s;}
+.ans:disabled{cursor:default;opacity:.85;}
+@keyframes lac{0%,100%{transform:none;}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
+.feedback{min-height:56px;margin-top:14px;font-size:1.05rem;font-weight:800;}
+.feedback.ok{color:var(--xanh);}
+.feedback.no{color:#C7565F;}
+.feedback .giai{display:block;font-weight:600;font-size:.95rem;color:var(--ink-soft);margin-top:4px;}
+.btn-next{border:none;border-radius:999px;padding:13px 32px;font-size:1.05rem;font-weight:900;
+  background:var(--xanh);color:#fff;cursor:pointer;margin-top:6px;box-shadow:var(--shadow);display:none;}
+.btn-next:active{transform:scale(.96);}
+
+/* ===== Trực quan: khung 10, que tính, đồng hồ, tia số ===== */
+.tenframes{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;}
+.tenframe{display:grid;grid-template-columns:repeat(5,34px);grid-template-rows:repeat(2,34px);
+  gap:4px;background:#DCE7F5;padding:6px;border-radius:12px;}
+.tenframe s{display:block;background:#fff;border-radius:8px;text-decoration:none;position:relative;}
+.tenframe s.full::after{content:'';position:absolute;inset:5px;border-radius:50%;background:var(--cam);}
+.tenframe s.full2::after{content:'';position:absolute;inset:5px;border-radius:50%;background:var(--tim);}
+.quetinh{display:flex;gap:14px;align-items:flex-end;justify-content:center;flex-wrap:wrap;}
+.bo{display:flex;gap:2px;padding:5px 6px;background:#FDEBD2;border:2px solid #E8B968;border-radius:10px;}
+.bo b, .le b{display:block;width:6px;height:52px;border-radius:3px;background:#C98A3B;}
+.le{display:flex;gap:5px;}
+.le b{background:#7FB8E8;height:46px;}
+.qt-label{font-size:.85rem;color:var(--ink-soft);text-align:center;margin-top:4px;font-weight:700;}
+.tiaso{width:100%;max-width:420px;}
+.clockwrap svg{display:block;}
+.hinhwrap svg{display:block;}
+.phepdat{font-family:'Courier New',monospace;font-size:1.7rem;font-weight:900;text-align:right;
+  display:inline-block;line-height:1.35;background:#FAFCFF;border:2px dashed #C9D8EE;border-radius:14px;padding:10px 22px;}
+.phepdat .g{border-bottom:3px solid var(--ink);}
+
+/* ===== Kết thúc bài ===== */
+.finish{background:var(--card);border-radius:var(--r);padding:28px 20px;box-shadow:var(--shadow);text-align:center;}
+.finish .fox-big{font-size:4rem;}
+.finish h2{margin:8px 0 4px;}
+.finish .saoket{font-size:2rem;letter-spacing:4px;margin:10px 0;}
+.finish p{color:var(--ink-soft);margin:6px 0 18px;}
+.finish .row{display:flex;gap:12px;}
+.finish .row button{flex:1;border:none;border-radius:18px;padding:14px;font-size:1rem;font-weight:800;cursor:pointer;box-shadow:var(--shadow);}
+.finish .again{background:var(--card);color:var(--ink);border:2px solid #E3EAF6;}
+.finish .home{background:var(--cam);color:#fff;}
+
+/* ===== Phụ huynh ===== */
+.ph-card{background:var(--card);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);margin-bottom:14px;font-size:.98rem;}
+.ph-card h3{margin:0 0 8px;font-size:1.08rem;}
+.ph-card p{margin:0 0 10px;}
+.ph-card ul{margin:0 0 10px;padding-left:20px;}
+.ph-card li{margin-bottom:6px;}
+
+/* ===== Nhắc nghỉ + confetti + toast ===== */
+.rest-banner{position:fixed;left:12px;right:12px;bottom:14px;background:#334469;color:#fff;border-radius:18px;
+  padding:14px 16px;display:none;align-items:center;gap:12px;box-shadow:0 10px 26px rgba(0,0,0,.25);z-index:60;max-width:560px;margin:0 auto;}
+.rest-banner.show{display:flex;}
+.rest-banner p{margin:0;flex:1;font-size:.95rem;}
+.rest-banner button{border:none;border-radius:12px;padding:9px 14px;font-weight:800;cursor:pointer;background:var(--sao);color:#5B4300;}
+.confetti-piece{position:fixed;top:-24px;font-size:1.5rem;z-index:80;pointer-events:none;animation:roi linear forwards;}
+@keyframes roi{to{transform:translateY(110vh) rotate(360deg);opacity:.6;}}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;
+  border-radius:999px;padding:10px 20px;font-weight:800;z-index:90;display:none;font-size:.95rem;}
+.toast.show{display:block;animation:fadeIn .25s;}
+
+@media(max-width:420px){
+  body{font-size:17px;}
+  .answers{grid-template-columns:1fr 1fr;}
+  .tenframe{grid-template-columns:repeat(5,29px);grid-template-rows:repeat(2,29px);}
+}
+button:focus-visible,.island:focus-visible,.lesson:focus-visible{outline:3px solid var(--tim);outline-offset:2px;}
+
+/* ===== Bộ lọc Tập 1 / Tập 2 & nhãn đảo ===== */
+.tap-filter{display:flex;gap:8px;margin:2px 0 16px;flex-wrap:wrap;}
+.filter-btn{border:1px solid rgba(43,58,85,.14);background:var(--card);color:var(--ink-soft);
+  padding:9px 14px;border-radius:999px;font-weight:800;cursor:pointer;box-shadow:var(--shadow);}
+.filter-btn.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+.island[hidden]{display:none;}
+.tap-tag{display:inline-block;font-size:.66rem;font-weight:800;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle;}
+.tap-tag.t1{background:#DFF3FF;color:#2B6CB0;}
+.tap-tag.t2{background:#E3F7ED;color:#1F7A50;}
+
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- ============ MÀN HÌNH CHÍNH: BẢN ĐỒ ĐẢO ============ -->
+<section class="screen active" id="screen-home">
+  <div class="topbar">
+    <span class="chip sao">⭐ <span id="tongSao">0</span></span>
+    <span class="chip streak">🔥 <span id="chuoiNgay">0</span> ngày</span>
+  </div>
+  <h1 class="map-title">🗺️ Đảo Toán Học — Lớp 2</h1>
+  <p class="map-sub">Cả năm · Tập 1 &amp; Tập 2 · Kết nối tri thức với cuộc sống</p>
+  <div class="mascot-bubble">
+    <span class="fox">🦊</span>
+    <p id="loiChao">Chào con! Mình là Cáo Nâu. Hôm nay mình cùng khám phá đảo nào nhỉ?</p>
+  </div>
+  <div class="tap-filter" id="tapFilter" aria-label="Lọc theo tập">
+    <button class="filter-btn active" data-tap="all">Tất cả</button>
+    <button class="filter-btn" data-tap="t1">📘 Tập 1</button>
+    <button class="filter-btn" data-tap="t2">📗 Tập 2</button>
+  </div>
+  <div class="island-list" id="islandList"></div>
+  <div class="home-actions">
+    <button class="big-action on" id="btnOnNhanh">🔁 Ôn nhanh 5 phút</button>
+    <button class="big-action ph" id="btnPhuHuynh">👨‍👩‍👧 Dành cho bố mẹ</button>
+  </div>
+</section>
+
+<!-- ============ DANH SÁCH BÀI TRONG CHỦ ĐỀ ============ -->
+<section class="screen" id="screen-topic">
+  <div class="topbar">
+    <button class="btn-back" data-goto="home">← Bản đồ</button>
+    <span class="chip sao">⭐ <span class="tongSaoMini">0</span></span>
+  </div>
+  <div class="topic-head" id="topicHead"></div>
+  <div class="lesson-list" id="lessonList"></div>
+</section>
+
+<!-- ============ BÀI HỌC ============ -->
+<section class="screen" id="screen-lesson">
+  <div class="topbar">
+    <button class="btn-back" id="btnBackTopic">← Quay lại</button>
+    <span class="chip sao">⭐ <span class="tongSaoMini">0</span></span>
+  </div>
+  <div class="tabbar">
+    <button class="tab active" id="tabLyThuyet">📖 Lý thuyết</button>
+    <button class="tab" id="tabLuyenTap">✏️ Luyện tập</button>
+  </div>
+  <div id="theoryView"></div>
+  <div id="quizView" style="display:none;"></div>
+</section>
+
+<!-- ============ PHỤ HUYNH ============ -->
+<section class="screen" id="screen-parent">
+  <div class="topbar">
+    <button class="btn-back" data-goto="home">← Bản đồ</button>
+  </div>
+  <div id="parentContent"></div>
+</section>
+
+<div class="rest-banner" id="restBanner">
+  <span style="font-size:1.6rem;">🧘</span>
+  <p>Con đã học chăm chỉ 15 phút rồi! Đứng dậy vươn vai, uống nước, rồi quay lại nhé.</p>
+  <button id="btnRestOk">Đã nghỉ xong!</button>
+</div>
+
+
+<script>
+"use strict";
+/* ================== DỮ LIỆU 14 CHỦ ĐỀ (TẬP 1 + TẬP 2) ================== */
+const CHU_DE = [
+{
+  id:"t1cd1", emoji:"🏝️", mau:"#DFF3FF", ten:"Đảo Số Đếm",
+  mota:"Ôn tập các số đến 100",
+  baiHoc:[
+    { id:"t1cd1b1", ten:"Số đến 100 — chục và đơn vị", gen:"docSo", soCau:5,
+      lyThuyet:'<h3>🎒 Số được xếp từ CHỤC và ĐƠN VỊ</h3>'+
+      '<p>Hãy tưởng tượng que tính: cứ <b>10 que lẻ</b> buộc lại thành <b>1 bó</b>. Mỗi bó gọi là <b>1 chục</b>.</p>'+
+      '<div class="vd">Ví dụ: số <b>35</b> gồm <b>3 bó</b> (3 chục) và <b>5 que lẻ</b> (5 đơn vị).<br>Đọc là: <b>ba mươi lăm</b>.</div>'+
+      '<p>Khi viết số: <b>chục viết trước, đơn vị viết sau</b>. 3 chục 5 đơn vị → viết 35, không phải 53 nhé!</p>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Cho con tự bó que tính bằng dây thun trước khi làm bài. Con phải "cầm được" số trước khi viết số. Nếu con viết ngược (35 thành 53), quay lại bó que, đừng giảng bằng lời.</div>' },
+    { id:"t1cd1b2", ten:"Tia số — số liền trước, số liền sau", gen:"lienKe", soCau:5,
+      lyThuyet:'<h3>🛤️ Tia số là con đường của các số</h3>'+
+      '<p>Các số đứng thành hàng trên tia số, mỗi số cách nhau đúng 1 bước chân.</p>'+
+      '<div class="vd">Số <b>liền sau</b> = bước TỚI 1 bước (thêm 1).<br>Số <b>liền trước</b> = bước LÙI 1 bước (bớt 1).<br>Ví dụ: nhà số 24 có hai "hàng xóm" là 23 và 25.</div>'+
+      '<p>Muốn tìm số liền sau của 39? Bước tới 1 bước: 40!</p>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Vẽ tia số to bằng phấn ra sân, cho con nhảy lò cò tới – lùi. Trẻ học bằng cơ thể nhớ lâu hơn học bằng mắt rất nhiều.</div>' },
+    { id:"t1cd1b3", ten:"So sánh số — Hơn, kém nhau bao nhiêu", gen:"soSanh", soCau:5,
+      lyThuyet:'<h3>⚖️ So sánh hai số như so hai tháp đồ chơi</h3>'+
+      '<p>So sánh số nào lớn hơn: nhìn <b>hàng chục trước</b>. Chục nào nhiều hơn thì số đó lớn hơn. Nếu chục bằng nhau, mới so đơn vị.</p>'+
+      '<div class="vd">42 và 37: 4 chục nhiều hơn 3 chục → <b>42 &gt; 37</b>.<br>56 và 52: chục bằng nhau, so đơn vị: 6 &gt; 2 → <b>56 &gt; 52</b>.</div>'+
+      '<p><b>Hơn kém bao nhiêu?</b> Xếp hai hàng đồ vật cạnh nhau, ghép từng cặp. Phần thừa ra chính là phần "hơn". Muốn tính nhanh: lấy số lớn trừ số bé.</p>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Với "hơn kém nhau", luôn cho con xếp 2 hàng kẹo/nút áo song song và ghép cặp 1–1 trước. Con NHÌN THẤY phần thừa thì mới hiểu phép trừ để làm gì.</div>' },
+    { id:"t1cd1b4", ten:"Cộng, trừ (không nhớ) trong phạm vi 100", gen:"congTruKhongNho", soCau:5,
+      lyThuyet:'<h3>➕ Cộng trừ không nhớ: bạn nào chơi với bạn nấy</h3>'+
+      '<p>Quy tắc vàng: <b>que lẻ chơi với que lẻ, bó chơi với bó</b> (đơn vị cộng đơn vị, chục cộng chục).</p>'+
+      '<div class="vd">32 + 45 = ?<br>Que lẻ: 2 + 5 = 7. Bó: 3 + 4 = 7. Kết quả: <b>77</b>.</div>'+
+      '<p>Phép trừ cũng vậy: 68 − 23 → lẻ: 8 − 3 = 5; bó: 6 − 2 = 4 → <b>45</b>.</p>'+
+      '<p>Tên gọi cần nhớ: trong phép cộng, hai số đem cộng gọi là <b>số hạng</b>, kết quả là <b>tổng</b>. Trong phép trừ, kết quả gọi là <b>hiệu</b>.</p>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Khi đặt tính trên giấy, dùng vở ô ly to, mỗi chữ số một ô để các cột thẳng hàng. Câu thần chú: "Lẻ với lẻ, bó với bó".</div>' }
+  ]
+},
+{
+  id:"t1cd2", emoji:"🌋", mau:"#FFE9DC", ten:"Đảo Vượt Số 10",
+  mota:"Cộng, trừ (qua 10) trong phạm vi 20 — đảo quan trọng nhất!",
+  baiHoc:[
+    { id:"t1cd2b1", ten:"Đôi bạn của 10", gen:"doiBan10", soCau:6,
+      lyThuyet:'<h3>👫 Mỗi số đều có một người bạn để thành 10</h3>'+
+      '<p>1 với 9, 2 với 8, 3 với 7, 4 với 6, 5 với 5 — gặp nhau là thành 10 tròn trịa!</p>'+
+      '<div class="vd">Cáo hô "3!" — con hô ngay "7!"<br>Cáo hô "8!" — con hô ngay "2!"</div>'+
+      '<p>Thuộc làu các đôi bạn này, con sẽ cộng trừ nhanh như chớp ở các bài sau. Đây là chìa khóa của cả hòn đảo!</p>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Chơi hô–đáp "đôi bạn của 10" mọi lúc: bữa ăn, trên xe, lúc tắm. Vừa hô vừa vỗ tay theo nhịp — luyện toán và luyện cảm nhịp (hỗ trợ học đàn) cùng một lúc.</div>' },
+    { id:"t1cd2b2", ten:"Cộng (qua 10) trong phạm vi 20", gen:"congQua10", soCau:5,
+      lyThuyet:'<h3>🍱 Cho số 10 "ăn no" trước!</h3>'+
+      '<p>Ví dụ 8 + 5: Bạn 8 muốn thành 10 cho tròn. Bạn 8 cần thêm 2. Vậy mượn 2 từ bạn 5!</p>'+
+      '<div class="vd">8 + 5<br>→ 8 cần 2 để thành 10 (đôi bạn của 10!)<br>→ 5 cho đi 2, còn 3<br>→ 10 + 3 = <b>13</b>. Dễ ơi là dễ!</div>'+
+      '<p>Nhìn khung 10 ô trong bài luyện tập: con sẽ THẤY các chấm tròn chuyển sang lấp đầy khung, biến phép khó thành 10 cộng mấy.</p>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Nếu con vẫn đếm nhích từng số bằng ngón tay (9, 10, 11, 12, 13) — không sao, đó là giai đoạn tự nhiên. Kiên trì dùng khung 10 ô và nắp chai thật để con chuyển dần sang chiến lược "làm tròn 10".</div>' },
+    { id:"t1cd2b3", ten:"Trừ (qua 10) trong phạm vi 20", gen:"truQua10", soCau:5,
+      lyThuyet:'<h3>📦 Phá bó 10 để trừ</h3>'+
+      '<p>Ví dụ 13 − 5: Con có 1 bó (10 que) và 3 que lẻ.</p>'+
+      '<div class="vd">13 − 5<br>→ Lấy 3 que lẻ trước, còn thiếu 2<br>→ Phá bó 10, lấy tiếp 2, bó còn 8<br>→ Kết quả: <b>8</b>.</div>'+
+      '<p>Cách khác cũng hay: 13 − 5 → tách 13 = 10 + 3 → 10 − 5 = 5 → 5 + 3 = 8. Con chọn cách nào con thích!</p>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Cho con làm bằng que tính thật (1 bó + que lẻ) ít nhất vài buổi. Việc "phá bó" bằng tay hôm nay chính là nền để hiểu phép trừ có nhớ ở Đảo Núi Cao sau này.</div>' },
+    { id:"t1cd2b4", ten:"Gia đình số — bảng cộng, bảng trừ", gen:"giaDinhSo", soCau:5,
+      lyThuyet:'<h3>👨‍👩‍👧‍👦 Ba số là một gia đình</h3>'+
+      '<p>Không cần học thuộc lòng cả bảng cộng dài! Chỉ cần nhớ: ba số thân nhau tạo thành 4 phép tính.</p>'+
+      '<div class="vd">Gia đình 8 – 5 – 13:<br>8 + 5 = 13 · 5 + 8 = 13<br>13 − 5 = 8 · 13 − 8 = 5<br>Nhớ 1 gia đình = biết 4 phép tính!</div>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Hôm nay con quên bảng cộng đã học hôm qua là chuyện BÌNH THƯỜNG của trí nhớ 7 tuổi. Hỏi lại sau 1 ngày, 3 ngày, 1 tuần (dùng nút "Ôn nhanh") — kiến thức cần được gọi lại 4–5 lần mới vào trí nhớ dài hạn.</div>' },
+    { id:"t1cd2b5", ten:"Bài toán thêm, bớt — nhiều hơn, ít hơn", gen:"toanLoiVan", soCau:5,
+      lyThuyet:'<h3>📖 Bài toán là một câu chuyện</h3>'+
+      '<p>Đọc đề xong, con hãy kể lại câu chuyện bằng lời của con, rồi tự hỏi: chuyện gì xảy ra?</p>'+
+      '<div class="vd">"Thêm vào, cho thêm, mua thêm, đến thêm" → số lượng TĂNG → phép <b>cộng</b>.<br>"Bớt đi, ăn mất, cho đi, bay đi" → số lượng GIẢM → phép <b>trừ</b>.<br>"An nhiều hơn Bình 3 cái" → lấy số của Bình cộng 3 thì ra của An.</div>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Luôn DIỄN KỊCH bài toán bằng kẹo/đồ chơi thật trước khi viết phép tính. Và đừng dạy máy móc "thấy chữ thêm là cộng" — hãy bắt con kể lại đề bài bằng lời của mình trước, đó mới là hiểu.</div>' }
+  ]
+},
+{
+  id:"t1cd3", emoji:"🏖️", mau:"#E6F9F0", ten:"Đảo Cân Đong",
+  mota:"Ki-lô-gam và Lít — học ngay trong bếp!",
+  baiHoc:[
+    { id:"t1cd3b1", ten:"Ki-lô-gam (kg)", gen:"kiloGam", soCau:5,
+      lyThuyet:'<h3>🏋️ Ki-lô-gam đo độ NẶNG</h3>'+
+      '<p>Một túi gạo nhỏ, một quả dưa vừa — nặng khoảng <b>1 ki-lô-gam</b>, viết tắt là <b>1 kg</b>.</p>'+
+      '<div class="vd">Con gà nặng 3 kg, con mèo nặng 4 kg.<br>Con nào nặng hơn? Mèo! Nặng hơn mấy kg? 4 − 3 = 1 kg.</div>'+
+      '<p>Cộng trừ với kg giống hệt cộng trừ số thường, chỉ cần nhớ viết thêm "kg" đằng sau — như thêm họ vào tên vậy!</p>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Đưa con túi gạo/túi đường 1 kg để cầm thử, rồi chơi trò đoán: "quả dưa này nặng hơn hay nhẹ hơn túi gạo?" — cân kiểm chứng. Cảm nhận thực tế quan trọng hơn con số trên giấy.</div>' },
+    { id:"t1cd3b2", ten:"Lít (l)", gen:"lit", soCau:5,
+      lyThuyet:'<h3>🥤 Lít đo lượng NƯỚC (chất lỏng)</h3>'+
+      '<p>Một chai nước suối to đúng bằng <b>1 lít</b>, viết tắt là <b>1 l</b>.</p>'+
+      '<div class="vd">Cái ấm đựng 2 l, cái nồi đựng 5 l.<br>Cả hai đựng: 2 + 5 = 7 l nước.</div>'+
+      '<p>Muốn biết cái xô chứa mấy lít? Lấy chai 1 lít đong từng chai đổ vào, đếm số chai!</p>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Sau chặng đảo Vượt Số 10 vất vả, đảo này là "kỳ nghỉ": cho con đong nước trong giờ tắm, đong nước nấu cơm. Nhiều trải nghiệm thành công dễ dàng sẽ nạp lại tự tin cho con trước đảo khó tiếp theo.</div>' }
+  ]
+},
+{
+  id:"t1cd4", emoji:"⛰️", mau:"#F3EDFF", ten:"Đảo Núi Cao",
+  mota:"Cộng, trừ (có nhớ) trong phạm vi 100 — thử thách lớn nhất!",
+  baiHoc:[
+    { id:"t1cd4b1", ten:"Cộng, trừ các số tròn chục", gen:"tronChuc", soCau:5,
+      lyThuyet:'<h3>🎯 Số tròn chục: chỉ đếm bó!</h3>'+
+      '<p>20, 30, 40… là các số tròn chục — toàn bó, không có que lẻ. Cộng trừ chúng dễ như cộng trừ số nhỏ.</p>'+
+      '<div class="vd">30 + 40 = ? Nghĩ: 3 bó + 4 bó = 7 bó → <b>70</b>.<br>80 − 50 = ? Nghĩ: 8 bó − 5 bó = 3 bó → <b>30</b>.</div>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Đây là bài khởi động nhẹ. Hãy để con làm nhanh, thắng nhiều, lấy đà tự tin trước hai bài "leo núi" phía sau.</div>' },
+    { id:"t1cd4b2", ten:"Phép cộng (có nhớ) trong phạm vi 100", gen:"congCoNho", soCau:5,
+      lyThuyet:'<h3>🎁 "Nhớ 1" = đổi 10 que lẻ lấy 1 bó mới!</h3>'+
+      '<p>Ví dụ 37 + 25. Gộp que lẻ: 7 + 5 = 12 que lẻ. Ôi nhiều quá — bó 10 que lại thành <b>1 bó mới</b>, còn dư 2 que!</p>'+
+      '<div class="vd">37 + 25<br>→ Lẻ: 7 + 5 = 12 → viết 2, có 1 bó mới "gửi" lên hàng chục<br>→ Bó: 3 + 2 = 5, thêm 1 bó gửi = 6<br>→ Kết quả: <b>62</b>.</div>'+
+      '<p>Chữ "nhớ 1" trên giấy chính là 1 bó mới con vừa buộc — nó không biến mất, nó được gửi lên nhà hàng chục!</p>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Đây là bài KHÓ NHẤT học kì. Điều kiện tiên quyết: con phải vững cộng qua 10 (Đảo Vượt Số 10). Nếu con lúng túng, quay lại ôn đảo đó 1 tuần — đó là "lấy đà", không phải "học lại". Làm que tính thật 5–7 buổi rồi mới đặt tính trên giấy.</div>' },
+    { id:"t1cd4b3", ten:"Phép trừ (có nhớ) trong phạm vi 100", gen:"truCoNho", soCau:5,
+      lyThuyet:'<h3>🔨 Không đủ que lẻ? Phá một bó!</h3>'+
+      '<p>Ví dụ 62 − 25. Cần lấy 5 que lẻ mà chỉ có 2 que — không đủ! Phá 1 bó ra thành 10 que lẻ.</p>'+
+      '<div class="vd">62 − 25<br>→ Phá 1 bó: giờ có 5 bó và 12 que lẻ<br>→ Lẻ: 12 − 5 = 7<br>→ Bó: 5 − 2 = 3<br>→ Kết quả: <b>37</b>.</div>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Con quên "nhớ" là lỗi phổ biến nhất — đừng mắng, chỉ hỏi: "Bó vừa phá đi đâu rồi nhỉ?". Nếu con mệt: giảm còn 3–5 phép/buổi nhưng vui và đúng. Ít mà chất thắng nhiều mà nước mắt.</div>' }
+  ]
+},
+{
+  id:"t1cd5", emoji:"🔷", mau:"#FFF3D6", ten:"Đảo Hình Học",
+  mota:"Điểm, đoạn thẳng, đường gấp khúc, hình tứ giác",
+  baiHoc:[
+    { id:"t1cd5b1", ten:"Điểm, đoạn thẳng, đường thẳng, đường cong", gen:"nhanHinh", soCau:5,
+      lyThuyet:'<h3>✏️ Từ dấu chân kiến đến sợi dây</h3>'+
+      '<p><b>Điểm</b>: một chấm nhỏ — như dấu chân con kiến. Đặt tên bằng chữ in hoa: điểm A, điểm B.</p>'+
+      '<p><b>Đoạn thẳng</b>: sợi dây kéo CĂNG nối 2 điểm.<br><b>Đường cong</b>: sợi dây thả CHÙNG.<br><b>Đường thẳng</b>: đoạn thẳng kéo dài mãi về hai phía.</p>'+
+      '<div class="vd"><b>Ba điểm thẳng hàng</b>: ba bạn xếp hàng ngay ngắn. Kiểm tra bằng thước: đặt thước lên, nếu thước "che" được cả 3 điểm là thẳng hàng!</div>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Trẻ khó tập trung thường RẤT thích hình học vì được vận động tay. Dùng sợi dây thật: kéo căng — chùng để con thấy khác biệt đoạn thẳng/đường cong.</div>' },
+    { id:"t1cd5b2", ten:"Đường gấp khúc, hình tứ giác", gen:"gapKhuc", soCau:5,
+      lyThuyet:'<h3>⛰️ Con đường zíc zắc lên núi</h3>'+
+      '<p><b>Đường gấp khúc</b>: nhiều đoạn thẳng nối nhau như con đường zíc zắc. Độ dài đường gấp khúc = cộng độ dài các đoạn lại.</p>'+
+      '<div class="vd">Đường gấp khúc có 2 đoạn: 3 cm và 4 cm.<br>Độ dài = 3 + 4 = <b>7 cm</b>.</div>'+
+      '<p><b>Hình tứ giác</b>: hình có <b>4 cạnh</b> và <b>4 đỉnh</b> — như cái sân có 4 hàng rào. Mặt bàn, cửa sổ, quyển sách đều là tứ giác!</p>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Chơi "thám tử hình học": đi quanh nhà tìm 10 hình tứ giác. Xếp đường gấp khúc bằng que tính rồi đo, cộng — ôn luôn phép cộng một cách tự nhiên.</div>' }
+  ]
+},
+{
+  id:"t1cd6", emoji:"🕐", mau:"#E8F1FF", ten:"Đảo Thời Gian",
+  mota:"Ngày – giờ, xem đồng hồ, ngày – tháng",
+  baiHoc:[
+    { id:"t1cd6b1", ten:"Ngày – giờ. Xem đồng hồ", gen:"dongHo", soCau:5,
+      lyThuyet:'<h3>⏰ Anh Giờ và em Phút</h3>'+
+      '<p>Một ngày có <b>24 giờ</b>. Trên đồng hồ có hai anh em: <b>kim ngắn mập là anh Giờ</b> đi chậm rãi, <b>kim dài gầy là em Phút</b> chạy nhanh thoăn thoắt.</p>'+
+      '<div class="vd">Em Phút chỉ số 12 → giờ ĐÚNG. Anh Giờ chỉ số 3 → "3 giờ đúng".<br>Em Phút chỉ số 6 → giờ RƯỠI. Anh Giờ đi quá số 3 → "3 giờ rưỡi" (3 giờ 30 phút).</div>'+
+      '<p>1 giờ = 60 phút. Gắn giờ vào ngày của con: 7 giờ sáng đi học, 12 giờ trưa ăn cơm, 9 giờ tối đi ngủ.</p>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Chủ đề này bổ trợ trực tiếp cho nhịp phách khi học đàn! Chơi "nhịp đồng hồ": mở tiếng tích tắc (hoặc metronome tempo 60), con vỗ tay theo từng giây. Cảm nhận thời gian bằng cơ thể là gốc của cả toán thời gian lẫn nhịp nhạc.</div>' },
+    { id:"t1cd6b2", ten:"Ngày – tháng", gen:"ngayThang", soCau:5,
+      lyThuyet:'<h3>📅 Tờ lịch là bản đồ của tháng</h3>'+
+      '<p>Một tuần có <b>7 ngày</b>: chủ nhật, thứ hai, ba, tư, năm, sáu, bảy. Một tháng có khoảng 30 hoặc 31 ngày (tháng 2 đặc biệt: 28 hoặc 29 ngày).</p>'+
+      '<div class="vd">Hôm nay thứ ba ngày 22. Vậy thứ ba TUẦN SAU là ngày mấy?<br>Tuần sau = 7 ngày nữa: 22 + 7 = ngày <b>29</b>.</div>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Dùng tờ lịch THẬT: mỗi tối con gạch chéo ngày hôm nay, khoanh tròn sinh nhật, ngày lễ. Giao con làm "người quản lý thời gian" cuối tuần: báo giờ cho cả nhà.</div>' }
+  ]
+},
+{
+  id:"t1cd7", emoji:"🏆", mau:"#FFE3EC", ten:"Đảo Kho Báu",
+  mota:"Ôn tập học kì 1 — tổng hợp tất cả!",
+  baiHoc:[
+    { id:"t1cd7b1", ten:"Ôn tập cộng trừ phạm vi 20 và 100", gen:"onSoHoc", soCau:8,
+      lyThuyet:'<h3>🗝️ Chìa khóa thứ nhất của kho báu</h3>'+
+      '<p>Con đã đi qua bao nhiêu hòn đảo rồi! Giờ là lúc dùng TẤT CẢ những gì đã học: cộng trừ qua 10, có nhớ, không nhớ, bài toán có lời văn.</p>'+
+      '<div class="vd">Gặp bài khó, nhớ lại các "phép thuật":<br>· Đôi bạn của 10 · Cho 10 ăn no trước<br>· Bó 10 que lẻ thành bó mới · Phá bó khi thiếu</div>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Giai đoạn ôn tập KHÔNG luyện đề khô khan. Ghi lại dạng con hay sai (app tự gom vào mục Ôn nhanh), chỉ ôn kỹ đúng dạng đó. Kết thúc mỗi buổi bằng một câu con chắc chắn làm được — để buổi học luôn khép lại bằng thành công.</div>' },
+    { id:"t1cd7b2", ten:"Ôn tập hình học và đo lường", gen:"onHinhDo", soCau:8,
+      lyThuyet:'<h3>🗝️ Chìa khóa thứ hai của kho báu</h3>'+
+      '<p>Ôn lại: hình tứ giác, đường gấp khúc, ki-lô-gam, lít, và xem đồng hồ. Toàn những thứ có thật quanh nhà mình!</p>'+
+      '<div class="vd">Thử thách tại nhà: tìm 3 hình tứ giác trong phòng · cầm túi 1 kg · chỉ đúng 8 giờ tối trên đồng hồ.</div>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Hoàn thành cả hai chìa khóa, hãy tổ chức "lễ mở kho báu" nhỏ: một buổi đi chơi, món ăn con thích. Phần thưởng cho SỰ KIÊN TRÌ suốt học kì, không phải cho điểm số.</div>' }
+  ]
+},
+{
+  id:"t2cd1", emoji:"✖️", mau:"#DFF3FF", ten:"Đảo Nhân Chia",
+  mota:"Phép nhân, phép chia — người bạn toán học mới!",
+  baiHoc:[
+    { id:"t2cd1b1", ten:"Phép nhân là gì?", gen:"nghiaPhepNhan", soCau:5,
+      lyThuyet:'<h3>✖️ Nhân là cộng nhiều lần cho nhanh</h3>'+
+      '<p>Thay vì viết <b>3 + 3 + 3 + 3</b> dài dòng, ta viết gọn bằng phép nhân: <b>3 × 4</b> (3 được lấy 4 lần).</p>'+
+      '<div class="vd">3 được lấy 4 lần → <b>3 × 4 = 12</b><br>Số đứng trước dấu × là <b>số được lấy</b>, số đứng sau là <b>số lần lấy</b>.</div>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Bày 4 đĩa, mỗi đĩa 3 viên kẹo, cho con đếm tổng bằng cách cộng dồn trước, rồi giới thiệu phép nhân là cách viết "tắt" cho nhanh — con cần thấy phép nhân TỪ phép cộng, không học vẹt.</div>' },
+    { id:"t2cd1b2", ten:"Bảng nhân 2", gen:"bangNhan2", soCau:6,
+      lyThuyet:'<h3>2️⃣ Bảng nhân 2 — đếm cách 2</h3>'+
+      '<p>2, 4, 6, 8, 10… mỗi lần thêm 2. Đây chính là bảng nhân 2!</p>'+
+      '<div class="vd">2 × 3 nghĩa là có <b>3 nhóm, mỗi nhóm 2</b> → 2 + 2 + 2 = 6.</div>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> 2 × n luôn là số CHẴN — cho con kiểm tra bằng cách đếm đôi giày, đôi tất trong nhà.</div>' },
+    { id:"t2cd1b3", ten:"Bảng nhân 5", gen:"bangNhan5", soCau:6,
+      lyThuyet:'<h3>5️⃣ Bảng nhân 5 — đếm cách 5</h3>'+
+      '<p>5, 10, 15, 20… mỗi lần thêm 5. Kết quả luôn tận cùng bằng 0 hoặc 5.</p>'+
+      '<div class="vd">5 × 4 nghĩa là <b>4 nhóm, mỗi nhóm 5</b> → 5+5+5+5 = 20.</div>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Liên hệ với đếm ngón tay theo bàn tay (mỗi bàn 5 ngón) hoặc đếm tiền giấy 5.000đ — con sẽ nhớ nhanh nhờ hình ảnh quen thuộc.</div>' },
+    { id:"t2cd1b4", ten:"Phép chia là gì?", gen:"nghiaPhepChia", soCau:5,
+      lyThuyet:'<h3>➗ Chia là chia đều cho công bằng</h3>'+
+      '<p>Phép chia dùng khi ta chia đều một số đồ vật thành các phần bằng nhau.</p>'+
+      '<div class="vd">Có 10 quả cam, chia đều vào 2 đĩa → mỗi đĩa có 10 : 2 = <b>5</b> quả.</div>'+
+      '<p>Phép chia là "ngược lại" của phép nhân: 2 × 5 = 10, nên 10 : 2 = 5 và 10 : 5 = 2.</p>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Luôn cho con CHIA THẬT (kẹo, bút chì) trước khi làm phép tính trên giấy — "chia cho công bằng" là trải nghiệm rất tự nhiên với trẻ.</div>' },
+    { id:"t2cd1b5", ten:"Bảng chia 2", gen:"bangChia2", soCau:6,
+      lyThuyet:'<h3>2️⃣ Bảng chia 2 — nghĩ ngược bảng nhân 2</h3>'+
+      '<div class="vd">8 : 2 = ? → Nghĩ: 2 × ? = 8 → 2 × 4 = 8 → vậy 8 : 2 = <b>4</b>.</div>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Không cần học bảng chia riêng — chỉ cần thuộc bảng nhân thật chắc, bảng chia sẽ tự "bật ra" theo chiều ngược lại.</div>' },
+    { id:"t2cd1b6", ten:"Bảng chia 5", gen:"bangChia5", soCau:6,
+      lyThuyet:'<h3>5️⃣ Bảng chia 5 — nghĩ ngược bảng nhân 5</h3>'+
+      '<div class="vd">15 : 5 = ? → Nghĩ: 5 × ? = 15 → 5 × 3 = 15 → vậy 15 : 5 = <b>3</b>.</div>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Chơi hô–đáp như "đôi bạn của 10" ở Tập 1: Cáo hô "5 × 4 = ?", con hô "20!", rồi đảo lại "20 : 5 = ?".</div>' }
+  ]
+},
+{
+  id:"t2cd2", emoji:"💯", mau:"#FFE9DC", ten:"Đảo Số Trăm",
+  mota:"Các số đến 1000 — thế giới số lớn hơn!",
+  baiHoc:[
+    { id:"t2cd2b1", ten:"Trăm, chục, đơn vị", gen:"docSo3CS", soCau:6,
+      lyThuyet:'<h3>💯 Thêm một tầng mới: hàng TRĂM</h3>'+
+      '<p>Cứ 10 bó chục lại buộc thành 1 <b>trăm</b>. Một số có 3 chữ số gồm: <b>trăm — chục — đơn vị</b>, viết theo đúng thứ tự đó.</p>'+
+      '<div class="vd">3 trăm, 4 chục, 5 đơn vị → viết là <b>345</b>, đọc là "ba trăm bốn mươi lăm".</div>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Dùng tiền giấy đồ chơi hoặc 3 màu bìa khác nhau tượng trưng trăm/chục/đơn vị để con "xây" số bằng tay trước khi viết.</div>' },
+    { id:"t2cd2b2", ten:"So sánh các số có 3 chữ số", gen:"soSanh3CS", soCau:6,
+      lyThuyet:'<h3>⚖️ So sánh số lớn: nhìn hàng TRĂM trước tiên</h3>'+
+      '<p>So hàng trăm trước. Trăm bằng nhau mới so hàng chục. Chục cũng bằng nhau mới so hàng đơn vị.</p>'+
+      '<div class="vd">274 và 268: cùng 2 trăm → so chục: 7 > 6 → <b>274 &gt; 268</b>.</div>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Cách so sánh số 3 chữ số giống hệt số 2 chữ số ở Tập 1, chỉ thêm một bước so hàng trăm trước — nhắc con quy tắc cũ để con tự tin, không thấy đây là bài "hoàn toàn mới".</div>' }
+  ]
+},
+{
+  id:"t2cd3", emoji:"🚂", mau:"#E6F9F0", ten:"Đảo Nghìn Dặm",
+  mota:"Cộng, trừ trong phạm vi 1000",
+  baiHoc:[
+    { id:"t2cd3b1", ten:"Cộng không nhớ trong phạm vi 1000", gen:"congKhongNho1000", soCau:5,
+      lyThuyet:'<h3>➕ Ba tầng cùng cộng: đơn vị, chục, trăm</h3>'+
+      '<p>Giống hệt cách cộng ở Tập 1, chỉ thêm một hàng: cộng lần lượt đơn vị, rồi chục, rồi trăm.</p>'+
+      '<div class="vd">243 + 125: đơn vị 3+5=8; chục 4+2=6; trăm 2+1=3 → <b>368</b>.</div>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Vở ô ly to, mỗi chữ số một ô, đặt tính thẳng cột — kỹ thuật giống Tập 1, chỉ dài thêm 1 cột.</div>' },
+    { id:"t2cd3b2", ten:"Trừ không nhớ trong phạm vi 1000", gen:"truKhongNho1000", soCau:5,
+      lyThuyet:'<h3>➖ Trừ từng tầng, từ phải sang trái</h3>'+
+      '<div class="vd">578 − 234: đơn vị 8−4=4; chục 7−3=4; trăm 5−2=3 → <b>344</b>.</div>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Luôn trừ TỪ HÀNG ĐƠN VỊ trước (phải sang trái) — nói to quy tắc này mỗi lần làm để thành thói quen.</div>' },
+    { id:"t2cd3b3", ten:"Cộng có nhớ trong phạm vi 1000", gen:"congCoNho1000", soCau:5,
+      lyThuyet:'<h3>🎁 "Nhớ 1" version lớn hơn</h3>'+
+      '<p>Y hệt "nhớ 1" ở Đảo Núi Cao (Tập 1): khi một hàng cộng vượt quá 9, đổi 10 đơn vị của hàng đó thành 1 đơn vị của hàng liền trên.</p>'+
+      '<div class="vd">356 + 278: đơn vị 6+8=14 → viết 4 nhớ 1; chục 5+7+1=13 → viết 3 nhớ 1; trăm 3+2+1=6 → <b>634</b>.</div>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Nếu con còn lúng túng với "nhớ 1" — quay lại ôn Đảo Núi Cao ở Tập 1 vài buổi. Bài này chỉ khó ở việc có thêm cột, bản chất phép "nhớ" hoàn toàn giống nhau.</div>' },
+    { id:"t2cd3b4", ten:"Trừ có nhớ trong phạm vi 1000", gen:"truCoNho1000", soCau:5,
+      lyThuyet:'<h3>🔨 "Mượn 1" version lớn hơn</h3>'+
+      '<p>Khi một hàng không đủ trừ, mượn 1 đơn vị từ hàng liền trên (đổi thành 10 đơn vị của hàng đang thiếu).</p>'+
+      '<div class="vd">432 − 158: đơn vị 2 không đủ trừ 8 → mượn 1 chục: 12−8=4; chục còn 2, không đủ trừ 5 → mượn 1 trăm: 12−5=7; trăm còn 3, 3−1=2 → <b>274</b>.</div>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Đây là bài khó nhất Tập 2. Làm chậm, dùng que tính bó trăm (10 bó chục buộc lại) nếu có thể, để con "nhìn thấy" việc mượn/trả.</div>' }
+  ]
+},
+{
+  id:"t2cd4", emoji:"📏", mau:"#F3EDFF", ten:"Đảo Đo Lường Lớn",
+  mota:"Ki-lô-mét, ki-lô-gam, xem giờ nâng cao",
+  baiHoc:[
+    { id:"t2cd4b1", ten:"Ki-lô-mét (km)", gen:"kiloMet", soCau:5,
+      lyThuyet:'<h3>🚗 Ki-lô-mét đo khoảng cách XA</h3>'+
+      '<p>Mét (m) dùng đo khoảng cách gần (chiều dài lớp học). Khi khoảng cách rất xa (từ nhà đến trường, giữa hai thành phố), ta dùng <b>ki-lô-mét</b>, viết tắt <b>km</b>.</p>'+
+      '<div class="vd">Nhà An cách trường 3 km, nhà Bình cách trường 5 km. Bình đi xa hơn An 5 − 3 = <b>2 km</b>.</div>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Mở bản đồ hoặc app định vị, cho con xem khoảng cách thật từ nhà đến những nơi quen thuộc (trường, nhà ông bà) tính bằng km.</div>' },
+    { id:"t2cd4b2", ten:"Ki-lô-gam — nâng cao", gen:"kiloGamNangCao", soCau:5,
+      lyThuyet:'<h3>🏋️ Ôn lại và nâng cao về ki-lô-gam</h3>'+
+      '<p>Vẫn là kg đã học ở Tập 1, nhưng số liệu lớn hơn và có thêm bài toán so sánh nhiều vật cùng lúc.</p>'+
+      '<div class="vd">Bao gạo 25 kg, bao ngô 18 kg. Cả hai nặng 25 + 18 = <b>43 kg</b>.</div>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Cho con xem cân thật (cân sức khỏe, cân nhà bếp) và đọc số cân của các đồ vật quen thuộc trong nhà.</div>' },
+    { id:"t2cd4b3", ten:"Giờ, phút — xem đồng hồ nâng cao", gen:"dongHoPhut", soCau:6,
+      lyThuyet:'<h3>⏰ Đọc giờ chính xác đến từng phút</h3>'+
+      '<p>Ở Tập 1 con đã biết "giờ đúng" và "giờ rưỡi". Giờ ta đọc thêm các mốc 5 phút: 5, 10, 15, 20, 25, 35, 40, 45, 50, 55.</p>'+
+      '<div class="vd">Kim dài chỉ số 3 → 15 phút. Kim ngắn vừa qua số 4 → <b>4 giờ 15 phút</b>.<br>Khi kim dài đã đi quá nửa vòng, có thể đọc theo kiểu "giờ kém": 6 giờ 45 phút = <b>7 giờ kém 15</b>.</div>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Dùng đồng hồ thật có kim (không phải điện tử) để con luyện mỗi ngày — hỏi giờ vào các mốc cố định (giờ ăn, giờ ngủ) là cách ôn tự nhiên nhất.</div>' }
+  ]
+},
+{
+  id:"t2cd5", emoji:"🧊", mau:"#FFF3D6", ten:"Đảo Hình Khối",
+  mota:"Khối lập phương, khối hộp chữ nhật, khối trụ, khối cầu",
+  baiHoc:[
+    { id:"t2cd5b1", ten:"Nhận biết các hình khối", gen:"nhanKhoi", soCau:5,
+      lyThuyet:'<h3>🧊 Bốn hình khối quen thuộc quanh nhà</h3>'+
+      '<p><b>Khối lập phương</b>: như viên xúc xắc, 6 mặt đều là hình vuông bằng nhau.<br>'+
+      '<b>Khối hộp chữ nhật</b>: như hộp bánh, hộp phấn — dài hơn khối lập phương.<br>'+
+      '<b>Khối trụ</b>: như lon sữa, cây nến — hai đầu tròn, thân thẳng.<br>'+
+      '<b>Khối cầu</b>: như quả bóng — tròn đều mọi phía.</p>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Đi "thám tử hình khối" quanh nhà: tìm 3 vật cho mỗi loại khối. Cầm, sờ, lăn thử — vật thật giúp con phân biệt khối trụ (lăn được một hướng) và khối cầu (lăn được mọi hướng).</div>' },
+    { id:"t2cd5b2", ten:"Tìm đồ vật có dạng khối", gen:"timDoVatKhoi", soCau:5,
+      lyThuyet:'<h3>🔍 Đồ vật quanh ta là hình khối nào?</h3>'+
+      '<div class="vd">Hộp phấn → khối hộp chữ nhật. Quả bóng → khối cầu. Lon sữa → khối trụ. Viên xúc xắc → khối lập phương.</div>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Chơi trò "tôi đang nghĩ tới một khối" — mô tả đặc điểm (có 6 mặt vuông, lăn được...) để con đoán tên khối và tìm vật thật tương ứng.</div>' }
+  ]
+},
+{
+  id:"t2cd6", emoji:"💰", mau:"#E8F1FF", ten:"Đảo Tiền Việt Nam",
+  mota:"Nhận biết và tính toán với tiền Việt Nam",
+  baiHoc:[
+    { id:"t2cd6b1", ten:"Nhận biết và tính tiền Việt Nam", gen:"tienVietNam", soCau:6,
+      lyThuyet:'<h3>💵 Cộng trừ tiền cũng như cộng trừ số thường</h3>'+
+      '<p>Các mệnh giá quen thuộc: 1.000đ, 2.000đ, 5.000đ, 10.000đ, 20.000đ… Cộng trừ tiền giống hệt cộng trừ số, chỉ thêm chữ "đồng" ở cuối.</p>'+
+      '<div class="vd">Có tờ 5.000đ và tờ 2.000đ. Tổng cộng: 5.000 + 2.000 = <b>7.000đ</b>.</div>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Cho con thật sự cầm tiền (hoặc tiền đồ chơi) khi đi siêu thị nhỏ, tự tính và tự trả — đây là kỹ năng sống áp dụng ngay được.</div>' }
+  ]
+},
+{
+  id:"t2cd7", emoji:"🏆", mau:"#FFE3EC", ten:"Đảo Kho Báu Cuối Năm",
+  mota:"Ôn tập tổng hợp Toán 2 — chặng cuối cùng!",
+  baiHoc:[
+    { id:"t2cd7b1", ten:"Ôn tập số học (nhân, chia, cộng trừ 1000)", gen:"onSoHocT2", soCau:8,
+      lyThuyet:'<h3>🗝️ Chìa khóa số học</h3>'+
+      '<p>Ôn lại tất cả: bảng nhân/chia 2 và 5, số đến 1000, cộng trừ có nhớ và không nhớ trong phạm vi 1000.</p>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Dùng nút Ôn nhanh thường xuyên trong giai đoạn này — app sẽ tự trộn câu hỏi từ các dạng con hay sai.</div>' },
+    { id:"t2cd7b2", ten:"Ôn tập hình khối, đo lường, tiền tệ", gen:"onHinhDoT2", soCau:8,
+      lyThuyet:'<h3>🗝️ Chìa khóa hình học và đời sống</h3>'+
+      '<p>Ôn lại: hình khối, ki-lô-mét, ki-lô-gam, xem giờ, tiền Việt Nam — toàn kiến thức áp dụng ngay vào cuộc sống hằng ngày.</p>'+
+      '<div class="meo"><b>💡 Mẹo cho bố mẹ:</b> Hoàn thành cả 7 đảo của cả 2 tập là con đã đi trọn một năm học Toán lớp 2! Hãy tổ chức một buổi ăn mừng thật đặc biệt — phần thưởng cho cả một hành trình kiên trì, không chỉ điểm số.</div>' }
+  ]
+}
+];
+
+/* ================== NỘI DUNG PHỤ HUYNH ================== */
+const PARENT_HTML =
+'<div class="ph-card"><h3>\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67 Cách dùng app cùng con (cả năm)</h3>'+
+'<ul><li>Mỗi buổi <b>15\u201320 phút</b>: con học 1 bài (lý thuyết ngắn + 5\u20138 câu luyện tập). App sẽ tự nhắc nghỉ sau 15 phút.</li>'+
+'<li>App gồm <b>14 đảo</b>: 7 đảo Tập 1 (học kì 1) và 7 đảo Tập 2 (học kì 2). Dùng bộ lọc "Tất cả / Tập 1 / Tập 2" trên bản đồ để chọn đúng chặng con đang học ở lớp.</li>'+
+'<li>Đi theo thứ tự các đảo trong từng tập. <b>Đảo Vượt Số 10</b>, <b>Đảo Núi Cao</b> (Tập 1) và <b>Đảo Nhân Chia</b>, <b>Đảo Nghìn Dặm</b> (Tập 2) là những đảo quan trọng nhất \u2014 đi chậm, thà lâu mà chắc.</li>'+
+'<li>Trước khi làm trên app, hãy cho con thao tác bằng <b>vật thật</b> (que tính, nắp chai, kẹo chia nhóm, tiền đồ chơi, hộp/lon/bóng) theo gợi ý trong từng bài. App là bước "hình ảnh", vật thật là bước "cụ thể" \u2014 trẻ 7\u20138 tuổi cần cả hai.</li>'+
+'<li>Nút <b>Ôn nhanh</b> tự động trộn câu hỏi từ mọi đảo con đã học (cả Tập 1 lẫn Tập 2) và các câu con từng làm sai \u2014 đây là "ôn cách quãng", cách duy nhất đưa kiến thức vào trí nhớ dài hạn.</li></ul></div>'+
+'<div class="ph-card"><h3>\ud83e\udde0 Nguyên tắc tâm lý app đang áp dụng</h3>'+
+'<ul><li><b>Phản hồi tức thì:</b> đúng \u2014 sai biết ngay, không chờ chấm điểm.</li>'+
+'<li><b>Khen nỗ lực (growth mindset):</b> lời khen nhắm vào sự cố gắng và cách nghĩ, không dán nhãn "thông minh". Khi sai, con được thử lại với gợi ý \u2014 sai là một phần của học.</li>'+
+'<li><b>Chia nhỏ (chunking):</b> mỗi bài chỉ 5\u20138 câu, vừa đúng sức chú ý 10\u201315 phút của trẻ 7\u20138 tuổi.</li>'+
+'<li><b>Sao thưởng &amp; chuỗi ngày:</b> phần thưởng cho sự CÓ MẶT đều đặn, không phải cho điểm số cao. Gợi ý: đủ 30 sao đổi 1 phần thưởng thật (đi công viên, chọn món ăn) \u2014 thưởng trải nghiệm, không thưởng tiền/đồ vật đắt.</li>'+
+'<li><b>Trực quan hóa:</b> khung 10 ô, que tính bó chục/trăm, nhóm chấm tròn cho phép nhân/chia, hình khối 3D, đồng hồ kim thật \u2014 con nhìn thấy bản chất phép tính thay vì học vẹt.</li></ul></div>'+
+'<div class="ph-card"><h3>\ud83c\udf24\ufe0f Khi con gặp khó</h3>'+
+'<ul><li><b>Con ngọ nguậy sau 5 phút:</b> không nhắc "tập trung đi!". Đổi hoạt động: rời app, xếp que tính, rồi quay lại. Sự chú ý được "sạc" khi đổi kênh, không phải khi bị nhắc.</li>'+
+'<li><b>Con nói "con không làm được đâu":</b> trả lời "Con CHƯA làm được thôi", chỉ vào số sao đã kiếm được làm bằng chứng con đã tiến bộ. Sau đó hạ độ khó để kết thúc buổi bằng một thành công.</li>'+
+'<li><b>Con nhầm phép nhân với phép cộng (Tập 2):</b> hoàn toàn bình thường \u2014 quay lại đếm nhóm đồ vật thật, đừng vội bắt học thuộc bảng nhân khi chưa hiểu "nhân là gì".</li>'+
+'<li><b>Con quên "nhớ 1 / mượn 1" ở phạm vi 100 hay 1000:</b> quay lại ôn Đảo Núi Cao (Tập 1) vài buổi \u2014 bản chất phép nhớ/mượn giống hệt nhau, chỉ khác số cột.</li>'+
+'<li><b>Hôm nay làm được, mai quên:</b> hoàn toàn bình thường ở tuổi này. Dùng Ôn nhanh sau 1 ngày, 3 ngày, 1 tuần \u2014 lần ôn sau con sẽ nhớ nhanh hơn lần trước.</li>'+
+'<li><b>Con khóc/cáu khi sai:</b> dừng ngay, ôm con, không giảng tiếp. Não căng thẳng không ghi nhớ được gì. 5 phút học vui bằng 30 phút học trong nước mắt.</li>'+
+'<li><b>Bố mẹ sắp mất kiên nhẫn:</b> tạm dừng, mai học tiếp. Một buổi bỏ dở không sao; một lần quát khiến con sợ toán mất nhiều tuần để sửa.</li></ul></div>'+
+'<div class="ph-card"><h3>\ud83d\udd0e Khi nào cần hỗ trợ chuyên môn</h3>'+
+'<p>Nếu sau 4\u20136 tháng đồng hành đều đặn, đúng phương pháp mà con vẫn: rất khó nhớ phép tính cơ bản dù ôn cách quãng nhiều lần; khó tập trung cả ở hoạt động con yêu thích; nhầm lẫn dai dẳng về số lượng, thứ tự \u2014 hãy đưa con gặp chuyên gia tâm lý \u2013 giáo dục trẻ em để được đánh giá. Không phải để dán nhãn, mà để tìm đúng cách hỗ trợ sớm.</p></div>';
+
+/* ================== TIỆN ÍCH ================== */
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function shuffle(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function lamDapAn(dung, taoNhieu){
+  const set=new Set([dung]);
+  let guard=0;
+  while(set.size<4 && guard<200){guard++;const v=taoNhieu();if(v!==null&&v!==undefined&&!set.has(v))set.add(v);}
+  while(set.size<4){set.add((typeof dung==='number'?dung:0)+set.size*3+1);}
+  return shuffle([...set]);
+}
+function nhieuGan(dung,min,max){
+  return function(){
+    const lech=pick([-10,-2,-1,1,2,10, rnd(-5,5)]);
+    const v=dung+lech;
+    return (v>=min&&v<=max&&v!==dung)?v:null;
+  };
+}
+
+/* ================== TRỰC QUAN ================== */
+function veKhung10(n1,n2){
+  function frame(fill,cls){
+    let s='<div class="tenframe">';
+    for(let i=0;i<10;i++){s+='<s class="'+(i<fill?cls:'')+'"></s>';}
+    return s+'</div>';
+  }
+  return '<div class="tenframes">'+frame(n1,'full')+frame(n2,'full2')+'</div>';
+}
+function veQueTinh(so, nhan){
+  const bo=Math.floor(so/10), le=so%10;
+  let s='<div><div class="quetinh">';
+  for(let i=0;i<bo;i++){s+='<span class="bo">'+'<b></b>'.repeat(10)+'</span>';}
+  if(le>0){s+='<span class="le">'+'<b></b>'.repeat(le)+'</span>';}
+  s+='</div><div class="qt-label">'+(nhan||so+' = '+bo+' bó và '+le+' que lẻ')+'</div></div>';
+  return s;
+}
+function veTiaSo(batDau, viTriAn){
+  const n=6;
+  let ticks='', labels='';
+  for(let i=0;i<n;i++){
+    const x=30+i*72;
+    ticks+='<line x1="'+x+'" y1="26" x2="'+x+'" y2="44" stroke="#2B3A55" stroke-width="3"/>';
+    const val=batDau+i;
+    const txt=(i===viTriAn)?'?':String(val);
+    const col=(i===viTriAn)?'#E85F2B':'#2B3A55';
+    labels+='<text x="'+x+'" y="70" text-anchor="middle" font-size="22" font-weight="800" fill="'+col+'">'+txt+'</text>';
+  }
+  return '<svg class="tiaso" viewBox="0 0 420 80"><line x1="10" y1="35" x2="410" y2="35" stroke="#2B3A55" stroke-width="3"/>'+
+    '<polygon points="410,35 398,28 398,42" fill="#2B3A55"/>'+ticks+labels+'</svg>';
+}
+function veDongHo(gio, phut){
+  const gocPhut=phut*6;
+  const gocGio=(gio%12)*30+phut*0.5;
+  function kim(goc,dai,rong,mau){
+    const rad=(goc-90)*Math.PI/180;
+    const x=90+dai*Math.cos(rad), y=90+dai*Math.sin(rad);
+    return '<line x1="90" y1="90" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="'+mau+'" stroke-width="'+rong+'" stroke-linecap="round"/>';
+  }
+  let soGio='';
+  for(let i=1;i<=12;i++){
+    const rad=(i*30-90)*Math.PI/180;
+    const x=90+66*Math.cos(rad), y=90+66*Math.sin(rad)+7;
+    soGio+='<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="middle" font-size="17" font-weight="800" fill="#2B3A55">'+i+'</text>';
+  }
+  return '<div class="clockwrap"><svg width="180" height="180" viewBox="0 0 180 180">'+
+    '<circle cx="90" cy="90" r="84" fill="#fff" stroke="#5B8DEF" stroke-width="7"/>'+soGio+
+    kim(gocGio,42,8,'#2B3A55')+kim(gocPhut,60,5,'#E85F2B')+
+    '<circle cx="90" cy="90" r="6" fill="#2B3A55"/></svg></div>';
+}
+function veGapKhucCo(cac){
+  const n=cac.length;
+  const pts=[[15,80]];
+  const bw=160/n;
+  for(let i=1;i<=n;i++){ pts.push([15+i*bw, (i%2===1)?rnd(15,30):rnd(60,80)]); }
+  let line='<polyline points="'+pts.map(function(p){return p[0]+','+p[1];}).join(' ')+'" fill="none" stroke="#E85F2B" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>';
+  let dots='', labels='';
+  pts.forEach(function(p){dots+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="#2B3A55"/>';});
+  for(let i=0;i<n;i++){
+    const mx=(pts[i][0]+pts[i+1][0])/2, my=(pts[i][1]+pts[i+1][1])/2;
+    labels+='<text x="'+(mx+8)+'" y="'+my+'" font-size="15" font-weight="800" fill="#2B3A55">'+cac[i]+' cm</text>';
+  }
+  return '<div class="hinhwrap"><svg width="220" height="100" viewBox="0 0 200 95">'+line+dots+labels+'</svg></div>';
+}
+function veHinh(loai){
+  const kieu={
+    doanThang:'<line x1="20" y1="70" x2="160" y2="30" stroke="#5B8DEF" stroke-width="5" stroke-linecap="round"/><circle cx="20" cy="70" r="6" fill="#2B3A55"/><circle cx="160" cy="30" r="6" fill="#2B3A55"/>',
+    duongCong:'<path d="M15 75 Q 60 5, 100 55 T 170 35" fill="none" stroke="#29B573" stroke-width="5" stroke-linecap="round"/>',
+    duongThang:'<line x1="5" y1="55" x2="175" y2="45" stroke="#8B6FE8" stroke-width="5" stroke-linecap="round"/>',
+    gapKhuc:'<polyline points="15,80 60,25 105,70 165,20" fill="none" stroke="#E85F2B" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="15" cy="80" r="5" fill="#2B3A55"/><circle cx="60" cy="25" r="5" fill="#2B3A55"/><circle cx="105" cy="70" r="5" fill="#2B3A55"/><circle cx="165" cy="20" r="5" fill="#2B3A55"/>',
+    tuGiac:'<polygon points="35,80 25,30 130,15 160,70" fill="#FFE9DC" stroke="#E85F2B" stroke-width="4" stroke-linejoin="round"/>',
+    tamGiac:'<polygon points="90,15 20,85 160,85" fill="#E6F9F0" stroke="#29B573" stroke-width="4" stroke-linejoin="round"/>'
+  };
+  return '<div class="hinhwrap"><svg width="190" height="100" viewBox="0 0 180 95">'+kieu[loai]+'</svg></div>';
+}
+
+
+function veNhom(soMoiNhom, soNhom){
+  let s='<div class="quetinh">';
+  for(let i=0;i<soNhom;i++){
+    s+='<span class="bo" style="flex-wrap:wrap;width:'+(Math.min(soMoiNhom,5)*16)+'px">'+
+      '<b style="width:11px;height:11px;border-radius:50%;background:var(--cam);margin:1px;"></b>'.repeat(soMoiNhom)+'</span>';
+  }
+  s+='</div><div class="qt-label">'+soNhom+' nhóm, mỗi nhóm '+soMoiNhom+'</div>';
+  return s;
+}
+
+function veHinhKhoi(loai){
+  const kieu={
+    khoiLapPhuong:'<polygon points="40,70 100,70 100,20 40,20" fill="#FFE9DC" stroke="#E85F2B" stroke-width="3"/>'+
+      '<polygon points="40,20 65,5 125,5 100,20" fill="#FFD8BC" stroke="#E85F2B" stroke-width="3"/>'+
+      '<polygon points="100,20 125,5 125,55 100,70" fill="#FFC9A3" stroke="#E85F2B" stroke-width="3"/>',
+    khoiHopChuNhat:'<polygon points="20,75 120,75 120,35 20,35" fill="#E3F7ED" stroke="#29B573" stroke-width="3"/>'+
+      '<polygon points="20,35 45,18 145,18 120,35" fill="#D3F2E1" stroke="#29B573" stroke-width="3"/>'+
+      '<polygon points="120,35 145,18 145,58 120,75" fill="#C3ECD6" stroke="#29B573" stroke-width="3"/>',
+    khoiTru:'<ellipse cx="90" cy="72" rx="42" ry="13" fill="#DCE9FF" stroke="#5B8DEF" stroke-width="3"/>'+
+      '<line x1="48" y1="24" x2="48" y2="72" stroke="#5B8DEF" stroke-width="3"/>'+
+      '<line x1="132" y1="24" x2="132" y2="72" stroke="#5B8DEF" stroke-width="3"/>'+
+      '<ellipse cx="90" cy="24" rx="42" ry="13" fill="#EEF4FF" stroke="#5B8DEF" stroke-width="3"/>',
+    khoiCau:'<circle cx="90" cy="47" r="40" fill="#F3EDFF" stroke="#8B6FE8" stroke-width="3"/>'+
+      '<ellipse cx="90" cy="47" rx="40" ry="13" fill="none" stroke="#8B6FE8" stroke-width="2" stroke-dasharray="4 3"/>'
+  };
+  return '<div class="hinhwrap"><svg width="190" height="100" viewBox="0 0 180 95">'+kieu[loai]+'</svg></div>';
+}
+
+function veTien(vals){
+  const mauDs=['#29B573','#5B8DEF','#FF7A45','#8B6FE8','#D9542B'];
+  let s='<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">';
+  vals.forEach(function(v,i){
+    s+='<div style="background:'+mauDs[i%mauDs.length]+';color:#fff;font-weight:900;border-radius:10px;padding:14px 18px;font-size:1.05rem;box-shadow:0 3px 8px rgba(0,0,0,.15)">'+v.toLocaleString('vi-VN')+'đ</div>';
+  });
+  s+='</div>';
+  return s;
+}
+
+/* ================== GIẢI THÍCH CỘNG/TRỪ 3 CHỮ SỐ ================== */
+function giaiThichCong3CS(a,b,dung){
+  const uA=a%10,uB=b%10, tA=Math.floor(a/10)%10,tB=Math.floor(b/10)%10, hA=Math.floor(a/100),hB=Math.floor(b/100);
+  let u=uA+uB, nhoT=0; if(u>=10){u-=10;nhoT=1;}
+  let t=tA+tB+nhoT, nhoH=0; if(t>=10){t-=10;nhoH=1;}
+  let h=hA+hB+nhoH;
+  let s='Đơn vị: '+uA+'+'+uB+'='+(uA+uB)+(nhoT?' → viết '+u+', nhớ 1':'')+'. ';
+  s+='Chục: '+tA+'+'+tB+(nhoT?'+1(nhớ)':'')+'='+(tA+tB+nhoT)+(nhoH?' → viết '+t+', nhớ 1':'')+'. ';
+  s+='Trăm: '+hA+'+'+hB+(nhoH?'+1(nhớ)':'')+'='+h+'. Kết quả: '+dung;
+  return s;
+}
+function giaiThichTru3CS(a,b,dung){
+  const uA=a%10,uB=b%10, tA=Math.floor(a/10)%10,tB=Math.floor(b/10)%10, hA=Math.floor(a/100),hB=Math.floor(b/100);
+  let muonT=0,u;
+  if(uA<uB){u=uA+10-uB; muonT=1;} else {u=uA-uB;}
+  const tA2=tA-muonT;
+  let muonH=0,t;
+  if(tA2<tB){t=tA2+10-tB; muonH=1;} else {t=tA2-tB;}
+  const h=hA-muonH-hB;
+  let s='Đơn vị: '+(muonT? (uA+10)+'−'+uB+'='+u+' (mượn 1 từ hàng chục)':uA+'−'+uB+'='+u)+'. ';
+  s+='Chục: '+(muonH? (tA2+10)+'−'+tB+'='+t+' (mượn 1 từ hàng trăm)': tA2+'−'+tB+'='+t)+'. ';
+  s+='Trăm: '+hA+(muonH?'−1(đã mượn)':'')+'−'+hB+'='+h+'. Kết quả: '+dung;
+  return s;
+}
+
+/* ================== BỘ SINH CÂU HỎI ================== */
+const GEN = {
+
+docSo(){
+  const kieu=rnd(1,3);
+  if(kieu===1){
+    const c=rnd(2,9), d=rnd(1,9), so=c*10+d;
+    const dung=so;
+    return {hoi:'Số gồm '+c+' chục và '+d+' đơn vị là số nào?',
+      visual:veQueTinh(so, c+' bó và '+d+' que lẻ'),
+      dapAn:lamDapAn(dung,function(){return pick([d*10+c, dung+10, dung-10, dung+1, c*10+rnd(0,9)]);}),
+      dung:dung, goiY:'Chục viết trước, đơn vị viết sau nhé!',
+      giaiThich:c+' chục và '+d+' đơn vị → viết '+c+' trước, '+d+' sau: '+dung};
+  }
+  if(kieu===2){
+    const so=rnd(21,99), c=Math.floor(so/10);
+    return {hoi:'Số '+so+' có mấy CHỤC?', visual:veQueTinh(so,''),
+      dapAn:lamDapAn(c,nhieuGan(c,0,9)), dung:c,
+      goiY:'Đếm số bó que tính xem!', giaiThich:'Số '+so+' gồm '+c+' chục (bó) và '+(so%10)+' đơn vị (que lẻ).'};
+  }
+  const so=rnd(21,99), d=so%10;
+  return {hoi:'Số '+so+' có mấy ĐƠN VỊ?', visual:veQueTinh(so,''),
+    dapAn:lamDapAn(d,nhieuGan(d,0,9)), dung:d,
+    goiY:'Đếm số que LẺ (không nằm trong bó)!', giaiThich:'Số '+so+' gồm '+Math.floor(so/10)+' chục và '+d+' đơn vị.'};
+},
+
+lienKe(){
+  const kieu=rnd(1,3);
+  if(kieu===1){
+    const so=rnd(10,98), dung=so+1;
+    return {hoi:'Số LIỀN SAU của '+so+' là số nào?', visual:'',
+      dapAn:lamDapAn(dung,function(){return pick([so-1,so+2,so+10,so-10]);}), dung:dung,
+      goiY:'Liền sau = bước TỚI 1 bước (thêm 1).', giaiThich:so+' + 1 = '+dung};
+  }
+  if(kieu===2){
+    const so=rnd(11,99), dung=so-1;
+    return {hoi:'Số LIỀN TRƯỚC của '+so+' là số nào?', visual:'',
+      dapAn:lamDapAn(dung,function(){return pick([so+1,so-2,so-10,so+10]);}), dung:dung,
+      goiY:'Liền trước = bước LÙI 1 bước (bớt 1).', giaiThich:so+' − 1 = '+dung};
+  }
+  const bd=rnd(5,90), vt=rnd(1,4), dung=bd+vt;
+  return {hoi:'Số nào còn thiếu trên tia số?', visual:veTiaSo(bd,vt),
+    dapAn:lamDapAn(dung,nhieuGan(dung,0,99)), dung:dung,
+    goiY:'Các số trên tia số tăng dần từng 1 một.', giaiThich:'Đứng sau số '+(dung-1)+' là số '+dung+'.'};
+},
+
+soSanh(){
+  const kieu=rnd(1,2);
+  if(kieu===1){
+    let a=rnd(10,99), b=rnd(10,99);
+    if(a===b)b=b<99?b+1:b-1;
+    const dung=Math.max(a,b);
+    return {hoi:'Số nào LỚN HƠN: '+a+' hay '+b+'?', visual:'',
+      dapAn:shuffle([a,b]), dung:dung,
+      goiY:'So hàng CHỤC trước. Chục bằng nhau mới so đơn vị.',
+      giaiThich:dung+' lớn hơn vì '+(Math.floor(a/10)!==Math.floor(b/10)?'hàng chục nhiều hơn':'hàng đơn vị lớn hơn')+'.'};
+  }
+  const b=rnd(3,9), hon=rnd(2,9), a=b+hon;
+  const ten1=pick(['An','Mai','Nam','Hoa']), ten2=pick(['Bình','Cúc','Tùng','Lan']);
+  const vat=pick(['viên kẹo','quả cam','cái nhãn vở','viên bi']);
+  return {hoi:ten1+' có '+a+' '+vat+', '+ten2+' có '+b+' '+vat+'. '+ten1+' hơn '+ten2+' mấy '+vat+'?',
+    visual:'', dapAn:lamDapAn(hon,nhieuGan(hon,1,15)), dung:hon,
+    goiY:'Muốn biết hơn bao nhiêu: lấy số lớn TRỪ số bé.',
+    giaiThich:a+' − '+b+' = '+hon};
+},
+
+congTruKhongNho(){
+  const cong=rnd(0,1)===1;
+  if(cong){
+    const a=rnd(1,8)*10+rnd(0,5), b=rnd(1,9-Math.floor(a/10))*10+rnd(0,9-(a%10));
+    const dung=a+b;
+    return {hoi:a+' + '+b+' = ?', visual:'',
+      dapAn:lamDapAn(dung,nhieuGan(dung,0,99)), dung:dung,
+      goiY:'Lẻ với lẻ, bó với bó: '+(a%10)+'+'+(b%10)+' và '+Math.floor(a/10)+'+'+Math.floor(b/10)+' chục.',
+      giaiThich:'Đơn vị: '+(a%10)+'+'+(b%10)+'='+(a%10+b%10)+'. Chục: '+Math.floor(a/10)+'+'+Math.floor(b/10)+'='+(Math.floor(a/10)+Math.floor(b/10))+'. Kết quả: '+dung};
+  }
+  const b=rnd(1,8)*10+rnd(0,8);
+  const a=b+rnd(1,9-Math.floor(b/10))*10+rnd(0,9-(b%10));
+  const dung=a-b;
+  return {hoi:a+' − '+b+' = ?', visual:'',
+    dapAn:lamDapAn(dung,nhieuGan(dung,0,99)), dung:dung,
+    goiY:'Lẻ trừ lẻ, bó trừ bó.',
+    giaiThich:'Đơn vị: '+(a%10)+'−'+(b%10)+'='+(a%10-b%10)+'. Chục: '+Math.floor(a/10)+'−'+Math.floor(b/10)+'='+(Math.floor(a/10)-Math.floor(b/10))+'. Kết quả: '+dung};
+},
+
+doiBan10(){
+  const a=rnd(1,9), dung=10-a;
+  return {hoi:a+' + ❓ = 10. Đôi bạn của '+a+' là số nào?',
+    visual:veKhung10(a,0),
+    dapAn:lamDapAn(dung,nhieuGan(dung,1,9)), dung:dung,
+    goiY:'Đếm xem khung 10 còn mấy ô trống!',
+    giaiThich:a+' và '+dung+' là đôi bạn của 10: '+a+' + '+dung+' = 10.'};
+},
+
+congQua10(){
+  const a=rnd(6,9), b=rnd(11-a,9), dung=a+b, muon=10-a;
+  return {hoi:a+' + '+b+' = ?', visual:veKhung10(a,b),
+    dapAn:lamDapAn(dung,nhieuGan(dung,11,20)), dung:dung,
+    goiY:'Cho '+a+' "ăn no" thành 10 trước: '+a+' cần thêm '+muon+' (mượn từ '+b+').',
+    giaiThich:a+' + '+muon+' = 10, '+b+' còn '+(b-muon)+'. Vậy 10 + '+(b-muon)+' = '+dung};
+},
+
+truQua10(){
+  const dung=rnd(4,9), b=rnd(Math.max(4,12-dung),9), a=dung+b;
+  return {hoi:a+' − '+b+' = ?', visual:veQueTinh(a,a+' = 1 bó và '+(a-10)+' que lẻ'),
+    dapAn:lamDapAn(dung,nhieuGan(dung,1,12)), dung:dung,
+    goiY:'Que lẻ không đủ thì PHÁ BÓ 10 ra nhé!',
+    giaiThich:'Tách '+a+' = 10 + '+(a-10)+'. Lấy 10 − '+b+' = '+(10-b)+', rồi '+(10-b)+' + '+(a-10)+' = '+dung};
+},
+
+giaDinhSo(){
+  const x=rnd(3,9), y=rnd(11-x>x?11-x:x+0,9)||rnd(3,9);
+  const a=Math.min(x, y), b=Math.max(x,y), t=a+b;
+  const kieu=rnd(1,3);
+  if(kieu===1){
+    return {hoi:'Gia đình số '+a+' – '+b+' – '+t+':  '+t+' − '+a+' = ?', visual:'',
+      dapAn:lamDapAn(b,nhieuGan(b,1,15)), dung:b,
+      goiY:'Nhớ nhé: '+a+' + '+b+' = '+t+', vậy '+t+' − '+a+' = ?',
+      giaiThich:'Vì '+a+' + '+b+' = '+t+' nên '+t+' − '+a+' = '+b};
+  }
+  if(kieu===2){
+    return {hoi:'Gia đình số '+a+' – '+b+' – '+t+':  '+t+' − '+b+' = ?', visual:'',
+      dapAn:lamDapAn(a,nhieuGan(a,1,15)), dung:a,
+      goiY:'Cả nhà có 3 số: '+a+', '+b+', '+t+'.',
+      giaiThich:'Vì '+a+' + '+b+' = '+t+' nên '+t+' − '+b+' = '+a};
+  }
+  return {hoi:b+' + '+a+' = ?  (Gợi ý: '+a+' + '+b+' = '+t+')', visual:'',
+    dapAn:lamDapAn(t,nhieuGan(t,5,20)), dung:t,
+    goiY:'Đổi chỗ hai số hạng, tổng không đổi!',
+    giaiThich:b+' + '+a+' = '+a+' + '+b+' = '+t};
+},
+
+toanLoiVan(){
+  const ten=pick(['An','Mai','Nam','Hoa','Tùng','Lan']);
+  const vat=pick(['viên kẹo','quả táo','viên bi','bông hoa','cái kẹo mút']);
+  const kieu=rnd(1,4);
+  if(kieu===1){
+    const a=rnd(5,9), b=rnd(3,9), dung=a+b;
+    return {hoi:ten+' có '+a+' '+vat+'. Mẹ cho THÊM '+b+' '+vat+'. Hỏi '+ten+' có tất cả bao nhiêu '+vat+'?',
+      visual:'', dapAn:lamDapAn(dung,nhieuGan(dung,5,20)), dung:dung,
+      goiY:'"Cho thêm" → số kẹo TĂNG lên → phép cộng.', giaiThich:a+' + '+b+' = '+dung};
+  }
+  if(kieu===2){
+    const dung=rnd(3,9), b=rnd(3,9), a=dung+b;
+    return {hoi:ten+' có '+a+' '+vat+'. '+ten+' cho bạn '+b+' '+vat+'. Hỏi '+ten+' còn lại bao nhiêu '+vat+'?',
+      visual:'', dapAn:lamDapAn(dung,nhieuGan(dung,1,15)), dung:dung,
+      goiY:'"Cho đi" → số kẹo GIẢM → phép trừ.', giaiThich:a+' − '+b+' = '+dung};
+  }
+  if(kieu===3){
+    const b=rnd(4,9), h=rnd(2,7), dung=b+h;
+    return {hoi:'Bình có '+b+' '+vat+'. '+ten+' có NHIỀU HƠN Bình '+h+' '+vat+'. Hỏi '+ten+' có bao nhiêu '+vat+'?',
+      visual:'', dapAn:lamDapAn(dung,nhieuGan(dung,5,20)), dung:dung,
+      goiY:'"Nhiều hơn" → lấy số của Bình CỘNG thêm.', giaiThich:b+' + '+h+' = '+dung};
+  }
+  const a=rnd(9,16), h=rnd(2,7), dung=a-h;
+  return {hoi:'Bình có '+a+' '+vat+'. '+ten+' có ÍT HƠN Bình '+h+' '+vat+'. Hỏi '+ten+' có bao nhiêu '+vat+'?',
+    visual:'', dapAn:lamDapAn(dung,nhieuGan(dung,1,15)), dung:dung,
+    goiY:'"Ít hơn" → lấy số của Bình TRỪ đi.', giaiThich:a+' − '+h+' = '+dung};
+},
+
+kiloGam(){
+  const kieu=rnd(1,2);
+  const con1=pick(['Con gà','Quả dưa hấu','Túi gạo','Con mèo']);
+  const con2=pick(['Con ngỗng','Quả bí','Túi cam','Con thỏ']);
+  if(kieu===1){
+    let a=rnd(2,9), b=rnd(2,9); if(a===b)b=b<9?b+1:b-1;
+    const dung=(a>b)?con1:con2;
+    return {hoi:con1+' nặng '+a+' kg. '+con2+' nặng '+b+' kg. Bên nào NẶNG hơn?',
+      visual:'', dapAn:shuffle([con1,con2]), dung:dung,
+      goiY:'Số kg lớn hơn thì nặng hơn.',
+      giaiThich:(a>b?a+' kg > '+b+' kg':b+' kg > '+a+' kg')+' nên '+dung+' nặng hơn.'};
+  }
+  const a=rnd(2,9), b=rnd(2,9), dung=a+b;
+  return {hoi:con1+' nặng '+a+' kg, '+con2+' nặng '+b+' kg. Cả hai nặng bao nhiêu ki-lô-gam?',
+    visual:'', dapAn:lamDapAn(dung,nhieuGan(dung,4,18)).map(function(v){return v+' kg';}), dung:dung+' kg',
+    goiY:'Cộng như số thường, nhớ viết kg đằng sau!', giaiThich:a+' kg + '+b+' kg = '+dung+' kg'};
+},
+
+lit(){
+  const kieu=rnd(1,2);
+  if(kieu===1){
+    const a=rnd(2,9), b=rnd(2,9), dung=a+b;
+    return {hoi:'Cái ấm đựng '+a+' l nước, cái nồi đựng '+b+' l nước. Cả hai đựng bao nhiêu lít?',
+      visual:'', dapAn:lamDapAn(dung,nhieuGan(dung,4,18)).map(function(v){return v+' l';}), dung:dung+' l',
+      goiY:'Cộng hai số lại, viết l đằng sau.', giaiThich:a+' l + '+b+' l = '+dung+' l'};
+  }
+  const dung=rnd(2,7), b=rnd(2,8), a=dung+b;
+  return {hoi:'Thùng có '+a+' l nước. Rót ra '+b+' l. Trong thùng còn lại bao nhiêu lít?',
+    visual:'', dapAn:lamDapAn(dung,nhieuGan(dung,1,14)).map(function(v){return v+' l';}), dung:dung+' l',
+    goiY:'"Rót ra" → nước GIẢM → phép trừ.', giaiThich:a+' l − '+b+' l = '+dung+' l'};
+},
+
+tronChuc(){
+  const cong=rnd(0,1)===1;
+  if(cong){
+    const a=rnd(1,7), b=rnd(1,9-a), dung=(a+b)*10;
+    return {hoi:(a*10)+' + '+(b*10)+' = ?', visual:'',
+      dapAn:lamDapAn(dung,function(){return pick([dung+10,dung-10,a*10+b,dung+20]);}), dung:dung,
+      goiY:'Nghĩ theo bó: '+a+' bó + '+b+' bó = ? bó.',
+      giaiThich:a+' chục + '+b+' chục = '+(a+b)+' chục = '+dung};
+  }
+  const b=rnd(1,7), a=rnd(b+1,9), dung=(a-b)*10;
+  return {hoi:(a*10)+' − '+(b*10)+' = ?', visual:'',
+    dapAn:lamDapAn(dung,function(){return pick([dung+10,dung-10,a*10-b,dung+20]);}), dung:dung,
+    goiY:'Nghĩ theo bó: '+a+' bó − '+b+' bó = ? bó.',
+    giaiThich:a+' chục − '+b+' chục = '+(a-b)+' chục = '+dung};
+},
+
+congCoNho(){
+  const dvA=rnd(3,9), dvB=rnd(11-dvA,9);
+  const cA=rnd(1,6), cB=rnd(1,8-cA);
+  const a=cA*10+dvA, b=cB*10+dvB, dung=a+b;
+  return {hoi:a+' + '+b+' = ?',
+    visual:'<div class="phepdat"><div>&nbsp;&nbsp;'+a+'</div><div class="g">+ '+b+'</div><div>&nbsp;&nbsp;?</div></div>',
+    dapAn:lamDapAn(dung,function(){return pick([dung-10,dung+10,dung-1,dung+1,(cA+cB)*10+((dvA+dvB)%10)]);}), dung:dung,
+    goiY:'Lẻ: '+dvA+'+'+dvB+'='+(dvA+dvB)+' → viết '+((dvA+dvB)%10)+', NHỚ 1 bó gửi lên hàng chục!',
+    giaiThich:'Lẻ: '+dvA+'+'+dvB+'='+(dvA+dvB)+', viết '+((dvA+dvB)%10)+' nhớ 1. Chục: '+cA+'+'+cB+'+1='+(cA+cB+1)+'. Kết quả: '+dung};
+},
+
+truCoNho(){
+  const dvB=rnd(3,9), dvA=rnd(0,dvB-1);
+  const cB=rnd(1,6), cA=rnd(cB+1,8);
+  const a=cA*10+dvA, b=cB*10+dvB, dung=a-b;
+  return {hoi:a+' − '+b+' = ?',
+    visual:'<div class="phepdat"><div>&nbsp;&nbsp;'+a+'</div><div class="g">− '+b+'</div><div>&nbsp;&nbsp;?</div></div>',
+    dapAn:lamDapAn(dung,function(){return pick([dung+10,dung-10,dung+1,dung-1]);}), dung:dung,
+    goiY:dvA+' không đủ trừ '+dvB+' → PHÁ 1 BÓ: lấy '+(dvA+10)+' − '+dvB+'.',
+    giaiThich:'Phá 1 bó: '+(dvA+10)+'−'+dvB+'='+(dvA+10-dvB)+'. Chục: '+(cA-1)+'−'+cB+'='+(cA-1-cB)+'. Kết quả: '+dung};
+},
+
+nhanHinh(){
+  const ds=[
+    {k:'doanThang', ten:'Đoạn thẳng'},
+    {k:'duongCong', ten:'Đường cong'},
+    {k:'duongThang', ten:'Đường thẳng'},
+    {k:'gapKhuc', ten:'Đường gấp khúc'},
+    {k:'tuGiac', ten:'Hình tứ giác'}
+  ];
+  const chon=pick(ds);
+  const dapAn=shuffle([chon.ten].concat(shuffle(ds.filter(function(x){return x.k!==chon.k;})).slice(0,3).map(function(x){return x.ten;})));
+  return {hoi:'Đây là hình gì?', visual:veHinh(chon.k),
+    dapAn:dapAn, dung:chon.ten,
+    goiY:'Sợi dây căng là đoạn thẳng, dây chùng là đường cong, zíc zắc là gấp khúc.',
+    giaiThich:'Đây là '+chon.ten.toLowerCase()+'.'};
+},
+
+gapKhuc(){
+  const kieu=rnd(1,2);
+  if(kieu===1){
+    const soDoan=rnd(2,3);
+    const cac=[]; for(let i=0;i<soDoan;i++)cac.push(rnd(2,6));
+    const dung=cac.reduce(function(s,v){return s+v;},0);
+    return {hoi:'Đường gấp khúc có '+soDoan+' đoạn. Độ dài đường gấp khúc là bao nhiêu?',
+      visual:veGapKhucCo(cac),
+      dapAn:lamDapAn(dung,nhieuGan(dung,4,20)).map(function(v){return v+' cm';}), dung:dung+' cm',
+      goiY:'Cộng độ dài TẤT CẢ các đoạn lại.',
+      giaiThich:cac.join(' + ')+' = '+dung+' cm'};
+  }
+  return {hoi:'Hình tứ giác có mấy cạnh?', visual:veHinh('tuGiac'),
+    dapAn:shuffle(['3','4','5','6']), dung:'4',
+    goiY:'TỨ nghĩa là bốn đấy!',
+    giaiThich:'Hình tứ giác có 4 cạnh và 4 đỉnh.'};
+},
+
+dongHo(){
+  const kieu=rnd(1,2);
+  if(kieu===1){
+    const g=rnd(1,12);
+    const dung=g+' giờ đúng';
+    const sai=[];
+    let guard=0;
+    while(sai.length<3&&guard<50){guard++;const v=rnd(1,12);const s=v+' giờ đúng';if(v!==g&&sai.indexOf(s)<0)sai.push(s);}
+    return {hoi:'Đồng hồ chỉ mấy giờ?', visual:veDongHo(g,0),
+      dapAn:shuffle([dung].concat(sai)), dung:dung,
+      goiY:'Em Phút chỉ số 12 → giờ ĐÚNG. Anh Giờ (kim ngắn) chỉ số mấy?',
+      giaiThich:'Kim phút chỉ 12, kim giờ chỉ '+g+' → '+g+' giờ đúng.'};
+  }
+  const g=rnd(1,12);
+  const dung=g+' giờ rưỡi';
+  const sai=[];
+  let guard=0;
+  while(sai.length<3&&guard<50){guard++;const v=rnd(1,12);const s=v+' giờ rưỡi';if(v!==g&&sai.indexOf(s)<0)sai.push(s);}
+  return {hoi:'Đồng hồ chỉ mấy giờ?', visual:veDongHo(g,30),
+    dapAn:shuffle([dung].concat(sai)), dung:dung,
+    goiY:'Em Phút chỉ số 6 → giờ RƯỠI. Anh Giờ vừa đi QUA số mấy?',
+    giaiThich:'Kim phút chỉ 6, kim giờ đi qua số '+g+' → '+g+' giờ rưỡi ('+g+' giờ 30 phút).'};
+},
+
+ngayThang(){
+  const kieu=rnd(1,3);
+  if(kieu===1){
+    const thu=pick(['thứ hai','thứ ba','thứ tư','thứ năm','thứ sáu']);
+    const ngay=rnd(1,21), dung=ngay+7;
+    return {hoi:'Hôm nay là '+thu+' ngày '+ngay+'. Hỏi '+thu+' TUẦN SAU là ngày mấy?', visual:'',
+      dapAn:lamDapAn(dung,function(){return pick([dung-7,dung+1,dung-1,ngay+6,ngay+8]);}), dung:dung,
+      goiY:'Một tuần có 7 ngày → cộng thêm 7.',
+      giaiThich:ngay+' + 7 = '+dung};
+  }
+  if(kieu===2){
+    return {hoi:'Một tuần lễ có mấy ngày?', visual:'',
+      dapAn:shuffle(['5','6','7','8']), dung:'7',
+      goiY:'Đếm thử: chủ nhật, thứ hai, ba, tư, năm, sáu, bảy…',
+      giaiThich:'Một tuần có 7 ngày.'};
+  }
+  const thu=pick(['thứ hai','thứ ba','thứ tư','thứ năm','thứ sáu']);
+  const ngay=rnd(8,28), dung=ngay-7;
+  return {hoi:'Hôm nay là '+thu+' ngày '+ngay+'. Hỏi '+thu+' TUẦN TRƯỚC là ngày mấy?', visual:'',
+    dapAn:lamDapAn(dung,function(){return pick([dung+7,dung+1,dung-1,ngay-6,ngay-8]);}), dung:dung,
+    goiY:'Tuần trước = lùi lại 7 ngày.',
+    giaiThich:ngay+' − 7 = '+dung};
+},
+
+onSoHoc(){
+  return GEN[pick(['congQua10','truQua10','congCoNho','truCoNho','congTruKhongNho','toanLoiVan','giaDinhSo','tronChuc'])]();
+},
+onHinhDo(){
+  return GEN[pick(['nhanHinh','gapKhuc','dongHo','ngayThang','kiloGam','lit'])]();
+},
+
+
+nghiaPhepNhan(){
+  const so=pick([2,5]), lan=rnd(2,9), tong=so*lan;
+  const dungStr=so+' × '+lan;
+  const bo=[dungStr, so+' × '+(lan>2?lan-1:lan+1), so+' × '+(lan+1), (so===2?5:2)+' × '+lan];
+  return {hoi:'Phép cộng "'+Array(lan).fill(so).join(' + ')+'" được viết gọn thành phép nhân nào?',
+    visual:veNhom(so,lan), dapAn:shuffle([...new Set(bo)]), dung:dungStr,
+    goiY:so+' được lấy '+lan+' lần → viết '+so+' × '+lan,
+    giaiThich:dungStr+' = '+tong};
+},
+
+bangNhan2(){
+  const b=rnd(1,10), dung=2*b;
+  return {hoi:'2 × '+b+' = ?', visual:veNhom(2,b),
+    dapAn:lamDapAn(dung,nhieuGan(dung,2,20)), dung:dung,
+    goiY:'Đếm thêm 2 mỗi lần: 2, 4, 6…', giaiThich:'2 × '+b+' = '+dung+' (có '+b+' nhóm, mỗi nhóm 2)'};
+},
+
+bangNhan5(){
+  const b=rnd(1,10), dung=5*b;
+  return {hoi:'5 × '+b+' = ?', visual:veNhom(5,b),
+    dapAn:lamDapAn(dung,nhieuGan(dung,5,50)), dung:dung,
+    goiY:'Đếm thêm 5 mỗi lần: 5, 10, 15…', giaiThich:'5 × '+b+' = '+dung};
+},
+
+nghiaPhepChia(){
+  const ten=pick(['An','Mai','Nam','Hoa','Tùng','Lan']);
+  const vat=pick(['quả cam','viên kẹo','quyển vở','viên bi']);
+  if(rnd(1,2)===1){
+    const nhom=pick([2,5]), soMoi=rnd(2,9), tong=nhom*soMoi;
+    return {hoi:ten+' có '+tong+' '+vat+', chia đều vào '+nhom+' phần. Hỏi mỗi phần có mấy '+vat+'?',
+      visual:'', dapAn:lamDapAn(soMoi,nhieuGan(soMoi,1,10)), dung:soMoi,
+      goiY:'Phép chia: '+tong+' : '+nhom+' = ?', giaiThich:tong+' : '+nhom+' = '+soMoi};
+  }
+  const soMoi=pick([2,5]), nhom=rnd(2,9), tong=nhom*soMoi;
+  return {hoi:'Có '+tong+' '+vat+', mỗi phần '+soMoi+' '+vat+'. Hỏi chia được mấy phần?',
+    visual:'', dapAn:lamDapAn(nhom,nhieuGan(nhom,1,10)), dung:nhom,
+    goiY:'Phép chia: '+tong+' : '+soMoi+' = ?', giaiThich:tong+' : '+soMoi+' = '+nhom};
+},
+
+bangChia2(){
+  const kq=rnd(1,10), a=kq*2;
+  return {hoi:a+' : 2 = ?', visual:'', dapAn:lamDapAn(kq,nhieuGan(kq,1,10)), dung:kq,
+    goiY:'Nghĩ bảng nhân 2: 2 × ? = '+a, giaiThich:a+' : 2 = '+kq};
+},
+bangChia5(){
+  const kq=rnd(1,10), a=kq*5;
+  return {hoi:a+' : 5 = ?', visual:'', dapAn:lamDapAn(kq,nhieuGan(kq,1,10)), dung:kq,
+    goiY:'Nghĩ bảng nhân 5: 5 × ? = '+a, giaiThich:a+' : 5 = '+kq};
+},
+
+docSo3CS(){
+  const h=rnd(1,9), t=rnd(0,9), d=rnd(0,9), so=h*100+t*10+d;
+  return {hoi:'Số gồm '+h+' trăm, '+t+' chục và '+d+' đơn vị là số nào?', visual:'',
+    dapAn:lamDapAn(so,function(){return pick([so+10,so-10,so+100,so-100,d*100+t*10+h]);}), dung:so,
+    goiY:'Trăm viết trước, rồi đến chục, rồi đến đơn vị.',
+    giaiThich:h+' trăm + '+t+' chục + '+d+' đơn vị = '+so};
+},
+
+soSanh3CS(){
+  let a=rnd(100,999), b=rnd(100,999); if(a===b)b=b<999?b+1:b-1;
+  const dung=Math.max(a,b);
+  const hA=Math.floor(a/100), hB=Math.floor(b/100);
+  return {hoi:'Số nào LỚN HƠN: '+a+' hay '+b+'?', visual:'',
+    dapAn:shuffle([a,b]), dung:dung,
+    goiY:'So hàng TRĂM trước. Trăm bằng nhau mới so hàng chục, rồi hàng đơn vị.',
+    giaiThich:dung+' lớn hơn vì '+(hA!==hB?'hàng trăm nhiều hơn':'so đến hàng thấp hơn thì lớn hơn')+'.'};
+},
+
+congKhongNho1000(){
+  const hA=rnd(1,4), hB=rnd(1,9-hA);
+  const tA=rnd(0,9), tB=rnd(0,9-tA);
+  const uA=rnd(0,9), uB=rnd(0,9-uA);
+  const a=hA*100+tA*10+uA, b=hB*100+tB*10+uB, dung=a+b;
+  return {hoi:a+' + '+b+' = ?',
+    visual:'<div class="phepdat"><div>&nbsp;&nbsp;'+a+'</div><div class="g">+ '+b+'</div><div>&nbsp;&nbsp;?</div></div>',
+    dapAn:lamDapAn(dung,nhieuGan(dung,100,999)), dung:dung,
+    goiY:'Không cần nhớ: cộng lần lượt đơn vị, chục, rồi trăm.',
+    giaiThich:giaiThichCong3CS(a,b,dung)};
+},
+truKhongNho1000(){
+  const hA=rnd(2,9), hB=rnd(1,hA);
+  const tA=rnd(0,9), tB=rnd(0,tA);
+  const uA=rnd(0,9), uB=rnd(0,uA);
+  const a=hA*100+tA*10+uA, b=hB*100+tB*10+uB, dung=a-b;
+  return {hoi:a+' − '+b+' = ?',
+    visual:'<div class="phepdat"><div>&nbsp;&nbsp;'+a+'</div><div class="g">− '+b+'</div><div>&nbsp;&nbsp;?</div></div>',
+    dapAn:lamDapAn(dung,nhieuGan(dung,0,899)), dung:dung,
+    goiY:'Trừ lần lượt đơn vị, chục, rồi trăm — từ phải sang trái.',
+    giaiThich:giaiThichTru3CS(a,b,dung)};
+},
+congCoNho1000(){
+  const hA=rnd(1,4), hB=rnd(1,4);
+  const tA=rnd(0,9), tB=rnd(0,9);
+  const uA=rnd(2,9), uB=rnd(11-uA,9);
+  const a=hA*100+tA*10+uA, b=hB*100+tB*10+uB, dung=a+b;
+  return {hoi:a+' + '+b+' = ?',
+    visual:'<div class="phepdat"><div>&nbsp;&nbsp;'+a+'</div><div class="g">+ '+b+'</div><div>&nbsp;&nbsp;?</div></div>',
+    dapAn:lamDapAn(dung,function(){return pick([dung-10,dung+10,dung-1,dung+1,dung-100]);}), dung:dung,
+    goiY:'Đơn vị cộng vượt quá 9 → viết chữ số sau, NHỚ 1 sang hàng chục!',
+    giaiThich:giaiThichCong3CS(a,b,dung)};
+},
+truCoNho1000(){
+  const uB=rnd(2,9), uA=rnd(0,uB-1);
+  const tA=rnd(0,9), tB=rnd(0,9);
+  const hA=rnd(3,9), hB=rnd(1,hA-1);
+  const a=hA*100+tA*10+uA, b=hB*100+tB*10+uB, dung=a-b;
+  return {hoi:a+' − '+b+' = ?',
+    visual:'<div class="phepdat"><div>&nbsp;&nbsp;'+a+'</div><div class="g">− '+b+'</div><div>&nbsp;&nbsp;?</div></div>',
+    dapAn:lamDapAn(dung,function(){return pick([dung+10,dung-10,dung+1,dung-1,dung+100]);}), dung:dung,
+    goiY:'Đơn vị không đủ trừ → MƯỢN 1 từ hàng chục (hoặc mượn tiếp từ hàng trăm nếu cần).',
+    giaiThich:giaiThichTru3CS(a,b,dung)};
+},
+
+kiloMet(){
+  const noi1=pick(['nhà An','nhà Mai','xã Đông','trường A']), noi2=pick(['nhà Bình','nhà Hoa','xã Tây','trường B']);
+  if(rnd(1,2)===1){
+    let a=rnd(2,20), b=rnd(2,20); if(a===b)b=b<20?b+1:b-1;
+    const xa=Math.max(a,b), gan=xa===a?noi1:noi2, xaHon=xa===a?noi2:noi1;
+    return {hoi:noi1+' cách trường '+a+' km, '+noi2+' cách trường '+b+' km. Nơi nào XA trường hơn?',
+      visual:'', dapAn:shuffle([noi1,noi2]), dung:(a>b?noi1:noi2),
+      goiY:'Số km lớn hơn thì xa hơn.', giaiThich:(a>b?a:b)+' km lớn hơn '+(a>b?b:a)+' km.'};
+  }
+  const a=rnd(3,15), b=rnd(2,10), dung=a+b;
+  return {hoi:'Ô tô đi '+a+' km, rồi đi thêm '+b+' km nữa. Hỏi ô tô đã đi tất cả bao nhiêu ki-lô-mét?',
+    visual:'', dapAn:lamDapAn(dung,nhieuGan(dung,4,30)).map(function(v){return v+' km';}), dung:dung+' km',
+    goiY:'Cộng như số thường, nhớ viết km đằng sau.', giaiThich:a+' km + '+b+' km = '+dung+' km'};
+},
+kiloGamNangCao(){
+  const kieu=rnd(1,2);
+  const con1=pick(['Bao gạo','Bao ngô','Con lợn','Thùng hàng']);
+  const con2=pick(['Bao đường','Bao khoai','Con dê','Thùng sách']);
+  if(kieu===1){
+    let a=rnd(10,40), b=rnd(10,40); if(a===b)b=b<40?b+1:b-1;
+    const dung=(a>b)?con1:con2;
+    return {hoi:con1+' nặng '+a+' kg. '+con2+' nặng '+b+' kg. Bên nào NẶNG hơn?',
+      visual:'', dapAn:shuffle([con1,con2]), dung:dung,
+      goiY:'Số kg lớn hơn thì nặng hơn.',
+      giaiThich:(a>b?a+' kg > '+b+' kg':b+' kg > '+a+' kg')+' nên '+dung+' nặng hơn.'};
+  }
+  const a=rnd(10,40), b=rnd(10,40), dung=a+b;
+  return {hoi:con1+' nặng '+a+' kg, '+con2+' nặng '+b+' kg. Cả hai nặng bao nhiêu ki-lô-gam?',
+    visual:'', dapAn:lamDapAn(dung,nhieuGan(dung,20,80)).map(function(v){return v+' kg';}), dung:dung+' kg',
+    goiY:'Cộng như số thường, nhớ viết kg đằng sau!', giaiThich:a+' kg + '+b+' kg = '+dung+' kg'};
+},
+dongHoPhut(){
+  const phutOptions=[5,10,15,20,25,35,40,45,50,55];
+  const gio=rnd(1,12), phut=pick(phutOptions);
+  let dung, sai=[];
+  if(phut<=30){
+    dung=gio+' giờ '+phut+' phút';
+    let guard=0;
+    while(sai.length<3&&guard<60){guard++;const g=rnd(1,12),p=pick(phutOptions.filter(function(x){return x<=30;}));const s=g+' giờ '+p+' phút';if(s!==dung&&sai.indexOf(s)<0)sai.push(s);}
+  } else {
+    const kem=60-phut, gioHienThi=(gio%12)+1;
+    dung=gioHienThi+' giờ kém '+kem;
+    let guard=0;
+    while(sai.length<3&&guard<60){guard++;const g=rnd(1,12),k=pick([5,10,15,20,25]);const s=g+' giờ kém '+k;if(s!==dung&&sai.indexOf(s)<0)sai.push(s);}
+  }
+  return {hoi:'Đồng hồ chỉ mấy giờ?', visual:veDongHo(gio,phut),
+    dapAn:shuffle([dung].concat(sai)), dung:dung,
+    goiY:'Đếm từng vạch nhỏ mà kim dài (kim phút) đã đi qua, mỗi vạch là 1 phút.',
+    giaiThich:'Kim phút và kim giờ cho biết đó là '+dung+'.'};
+},
+
+nhanKhoi(){
+  const ds=[
+    {k:'khoiLapPhuong', ten:'Khối lập phương'},
+    {k:'khoiHopChuNhat', ten:'Khối hộp chữ nhật'},
+    {k:'khoiTru', ten:'Khối trụ'},
+    {k:'khoiCau', ten:'Khối cầu'}
+  ];
+  const chon=pick(ds);
+  return {hoi:'Đây là hình khối gì?', visual:veHinhKhoi(chon.k),
+    dapAn:shuffle(ds.map(function(x){return x.ten;})), dung:chon.ten,
+    goiY:'Xúc xắc là lập phương, hộp bánh là hộp chữ nhật, lon sữa là khối trụ, quả bóng là khối cầu.',
+    giaiThich:'Đây là '+chon.ten.toLowerCase()+'.'};
+},
+timDoVatKhoi(){
+  const ds=[
+    {vat:'Viên xúc xắc', k:'khoiLapPhuong', ten:'khối lập phương'},
+    {vat:'Hộp phấn', k:'khoiHopChuNhat', ten:'khối hộp chữ nhật'},
+    {vat:'Lon sữa', k:'khoiTru', ten:'khối trụ'},
+    {vat:'Quả bóng', k:'khoiCau', ten:'khối cầu'}
+  ];
+  const chon=pick(ds);
+  return {hoi:'"'+chon.vat+'" có dạng hình khối nào?', visual:'',
+    dapAn:shuffle(ds.map(function(x){return x.ten;})), dung:chon.ten,
+    goiY:'Hình dung vật đó trong tay con, nó giống khối nào nhất?',
+    giaiThich:chon.vat+' có dạng '+chon.ten+'.'};
+},
+
+tienVietNam(){
+  const menhGia=[1000,2000,5000,10000,20000];
+  if(rnd(1,2)===1){
+    let a=pick(menhGia), b=pick(menhGia); if(a===b)b=pick(menhGia.filter(function(x){return x!==a;}));
+    const dung=a+b;
+    return {hoi:'Có một tờ '+a.toLocaleString('vi-VN')+'đ và một tờ '+b.toLocaleString('vi-VN')+'đ. Tổng cộng là bao nhiêu?',
+      visual:veTien([a,b]), dapAn:lamDapAn(dung,nhieuGan(dung,1000,50000)).map(function(v){return v.toLocaleString('vi-VN')+'đ';}), dung:dung.toLocaleString('vi-VN')+'đ',
+      goiY:'Cộng như số thường, nhớ viết "đ" (đồng) đằng sau.', giaiThich:a.toLocaleString('vi-VN')+'đ + '+b.toLocaleString('vi-VN')+'đ = '+dung.toLocaleString('vi-VN')+'đ'};
+  }
+  let a=pick(menhGia), b=pick(menhGia); if(a===b)b=pick(menhGia.filter(function(x){return x!==a;}));
+  const dung=Math.max(a,b);
+  return {hoi:'Tờ nào có giá trị LỚN HƠN: '+a.toLocaleString('vi-VN')+'đ hay '+b.toLocaleString('vi-VN')+'đ?',
+    visual:veTien([a,b]), dapAn:[a.toLocaleString('vi-VN')+'đ',b.toLocaleString('vi-VN')+'đ'], dung:dung.toLocaleString('vi-VN')+'đ',
+    goiY:'So sánh giống như so sánh số thường.', giaiThich:dung.toLocaleString('vi-VN')+'đ lớn hơn.'};
+},
+
+onSoHocT2(){
+  return GEN[pick(['bangNhan2','bangNhan5','bangChia2','bangChia5','docSo3CS','soSanh3CS','congKhongNho1000','truKhongNho1000','congCoNho1000','truCoNho1000','nghiaPhepChia'])]();
+},
+onHinhDoT2(){
+  return GEN[pick(['nhanKhoi','timDoVatKhoi','kiloMet','kiloGamNangCao','dongHoPhut','tienVietNam'])]();
+}
+};
+
+/* ================== LƯU TRỮ AN TOÀN ================== */
+const KHO = (function(){
+  let mem={};
+  function ok(){try{localStorage.setItem('__t','1');localStorage.removeItem('__t');return true;}catch(e){return false;}}
+  const dungLS=ok();
+  return {
+    get(k,mac){ try{ if(dungLS){const v=localStorage.getItem(k); return v===null?mac:JSON.parse(v);} }catch(e){} return (k in mem)?mem[k]:mac; },
+    set(k,v){ try{ if(dungLS){localStorage.setItem(k,JSON.stringify(v)); return;} }catch(e){} mem[k]=v; }
+  };
+})();
+
+let state = KHO.get('daoToan2CaNam', { sao:0, streak:0, ngayCuoi:'', tienDo:{}, saiBank:[] });
+function luu(){ KHO.set('daoToan2CaNam', state); }
+
+/* ---- Chuỗi ngày học ---- */
+(function capNhatStreak(){
+  const homNay = new Date().toDateString();
+  if(state.ngayCuoi === homNay) return;
+  const homQua = new Date(Date.now()-86400000).toDateString();
+  state.streak = (state.ngayCuoi === homQua) ? state.streak+1 : 1;
+  state.ngayCuoi = homNay;
+  luu();
+})();
+
+
+/* ================== LỜI KHEN & ĐỘNG VIÊN ================== */
+const KHEN=[
+  'Tuyệt vời! Con làm được rồi! 🎉','Chính xác! Cáo tự hào về con lắm! 🦊',
+  'Đúng rồi! Con suy nghĩ rất kỹ! 💪','Giỏi quá! Sự cố gắng của con thật đáng khen! ⭐',
+  'Chuẩn luôn! Con đang tiến bộ từng ngày! 🌱','Hay lắm! Cách nghĩ của con rất thông minh! 🧠'
+];
+const DONG_VIEN=[
+  'Chưa đúng, nhưng không sao! Sai là bạn của học mà! 🦊',
+  'Gần đúng rồi đấy! Nghĩ thêm chút xíu nào 🤔',
+  'Thử lại nhé — Cáo tin con làm được! 💛',
+  'Chưa phải đáp án này. Hít thở sâu, thử lần nữa nào! 🌈'
+];
+const CHAO=[
+  'Chào con! Mình là Cáo Nâu. Hôm nay mình cùng khám phá đảo nào nhỉ?',
+  'Con quay lại rồi! Cáo chờ con mãi. Học đều mỗi ngày một chút là giỏi nhất đó! 🦊',
+  'Chỉ cần 15 phút mỗi ngày thôi — mình cùng bắt đầu nhé!',
+  'Hôm nay con muốn thăm đảo nào? Nhớ là làm sai cũng không sao hết nha!'
+];
+
+/* ================== ĐIỀU HƯỚNG ================== */
+const $=function(s){return document.querySelector(s);};
+function toi(man){
+  document.querySelectorAll('.screen').forEach(function(sc){sc.classList.remove('active');});
+  $('#screen-'+man).classList.add('active');
+  window.scrollTo(0,0);
+  capNhatChip();
+}
+function capNhatChip(){
+  $('#tongSao').textContent=state.sao;
+  $('#chuoiNgay').textContent=state.streak;
+  document.querySelectorAll('.tongSaoMini').forEach(function(el){el.textContent=state.sao;});
+}
+function toast(msg){
+  const t=$('#toast'); t.textContent=msg; t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show');},2200);
+}
+
+/* ================== MÀN HÌNH CHÍNH ================== */
+function demBaiXong(cd){
+  return cd.baiHoc.filter(function(b){return state.tienDo[b.id]&&state.tienDo[b.id].xong;}).length;
+}
+let bTapHienTai='all';
+function apDungBoLoc(tap){
+  bTapHienTai=tap;
+  document.querySelectorAll('#islandList .island').forEach(function(el){
+    el.hidden = !(tap==='all' || el.dataset.tap===tap);
+  });
+}
+function veBanDo(){
+  $('#loiChao').textContent=pick(CHAO);
+  const el=$('#islandList'); el.innerHTML='';
+  CHU_DE.forEach(function(cd){
+    const xong=demBaiXong(cd), tong=cd.baiHoc.length;
+    const saoCd=cd.baiHoc.reduce(function(s,b){return s+((state.tienDo[b.id]||{}).sao||0);},0);
+    const tapKey=cd.id.indexOf('t2')===0?'t2':'t1';
+    const tapNhan=tapKey==='t2'?'Tập 2':'Tập 1';
+    const btn=document.createElement('button');
+    btn.className='island';
+    btn.dataset.tap=tapKey;
+    btn.innerHTML='<span class="icon" style="background:'+cd.mau+'">'+cd.emoji+'</span>'+
+      '<span class="info"><span class="ten">'+cd.ten+' <span class="tap-tag '+tapKey+'">'+tapNhan+'</span></span>'+
+      '<span class="mota">'+cd.mota+'</span>'+
+      '<span class="tiendo"><i style="width:'+(tong?Math.round(xong/tong*100):0)+'%"></i></span></span>'+
+      '<span class="stars">⭐ '+saoCd+'<br><small style="color:#8A97B0;font-weight:600">'+xong+'/'+tong+' bài</small></span>';
+    btn.addEventListener('click',function(){moChuDe(cd.id);});
+    el.appendChild(btn);
+  });
+  apDungBoLoc(bTapHienTai);
+}
+
+/* ================== CHỦ ĐỀ & BÀI HỌC ================== */
+let cdHienTai=null, baiHienTai=null;
+function moChuDe(id){
+  cdHienTai=CHU_DE.find(function(c){return c.id===id;});
+  $('#topicHead').innerHTML='<span class="icon" style="background:'+cdHienTai.mau+'">'+cdHienTai.emoji+'</span>'+
+    '<div><h2>'+cdHienTai.ten+'</h2><div style="color:var(--ink-soft);font-size:.9rem">'+cdHienTai.mota+'</div></div>';
+  const el=$('#lessonList'); el.innerHTML='';
+  cdHienTai.baiHoc.forEach(function(b,i){
+    const td=state.tienDo[b.id]||{};
+    const btn=document.createElement('button');
+    btn.className='lesson'+(td.xong?' done':'');
+    btn.innerHTML='<span class="num">'+(td.xong?'✓':(i+1))+'</span>'+
+      '<span class="ten">'+b.ten+'</span>'+
+      '<span class="tick">'+(td.sao?'⭐'+td.sao:'')+'</span>';
+    btn.addEventListener('click',function(){moBai(b);});
+    el.appendChild(btn);
+  });
+  toi('topic');
+}
+function moBai(b){
+  baiHienTai=b;
+  $('#theoryView').innerHTML='<div class="theory">'+b.lyThuyet+
+    '<button class="btn-start" id="btnBatDau">✏️ Luyện tập ngay ('+b.soCau+' câu)</button></div>';
+  $('#btnBatDau').addEventListener('click',function(){batDauQuiz(false);});
+  chonTab('lyThuyet');
+  toi('lesson');
+}
+function chonTab(t){
+  $('#tabLyThuyet').classList.toggle('active',t==='lyThuyet');
+  $('#tabLuyenTap').classList.toggle('active',t==='luyenTap');
+  $('#theoryView').style.display=(t==='lyThuyet')?'block':'none';
+  $('#quizView').style.display=(t==='luyenTap')?'block':'none';
+}
+
+/* ================== QUIZ ENGINE ================== */
+let quiz={cauHoi:[],viTri:0,dungDau:0,daSaiCauNay:false,laOnNhanh:false};
+function batDauQuiz(laOn){
+  batDemGio();
+  quiz.laOnNhanh=laOn;
+  quiz.viTri=0; quiz.dungDau=0;
+  quiz.cauHoi=[];
+  if(laOn){
+    const genXong=[];
+    CHU_DE.forEach(function(cd){cd.baiHoc.forEach(function(b){
+      if(state.tienDo[b.id]&&state.tienDo[b.id].xong) genXong.push(b.gen);
+    });});
+    const nguon=genXong.length?genXong:['docSo','lienKe','doiBan10'];
+    const tuSai=state.saiBank.slice(-4);
+    const soCau=8;
+    for(let i=0;i<soCau;i++){
+      const key=(i<tuSai.length)?tuSai[i]:pick(nguon);
+      quiz.cauHoi.push(GEN[key]?GEN[key]():GEN[pick(nguon)]());
+      quiz.cauHoi[quiz.cauHoi.length-1]._gen=key;
+    }
+  } else {
+    for(let i=0;i<baiHienTai.soCau;i++){
+      const q=GEN[baiHienTai.gen]();
+      q._gen=baiHienTai.gen;
+      quiz.cauHoi.push(q);
+    }
+    chonTab('luyenTap');
+  }
+  veCauHoi();
+}
+function veCauHoi(){
+  quiz.daSaiCauNay=false;
+  const q=quiz.cauHoi[quiz.viTri];
+  const view=quiz.laOnNhanh?$('#reviewQuizHost'):$('#quizView');
+  let bars='';
+  quiz.cauHoi.forEach(function(_,i){
+    bars+='<i class="'+(i<quiz.viTri?'dung':(i===quiz.viTri?'dang':''))+'"></i>';
+  });
+  let ansHtml='';
+  q.dapAn.forEach(function(a,i){
+    ansHtml+='<button class="ans" data-i="'+i+'">'+a+'</button>';
+  });
+  view.innerHTML='<div class="quiz-progress">'+bars+'</div>'+
+    '<div class="qcard"><p class="qtext">'+q.hoi+'</p>'+
+    '<div class="qvisual">'+(q.visual||'')+'</div>'+
+    '<div class="answers">'+ansHtml+'</div>'+
+    '<div class="feedback" id="fb"></div>'+
+    '<button class="btn-next" id="btnNext">Câu tiếp theo →</button></div>';
+  view.querySelectorAll('.ans').forEach(function(btn){
+    btn.addEventListener('click',function(){chamDiem(btn,q);});
+  });
+  $('#btnNext').addEventListener('click',cauTiep);
+}
+function chamDiem(btn,q){
+  const chon=q.dapAn[Number(btn.dataset.i)];
+  const fb=$('#fb');
+  if(String(chon)===String(q.dung)){
+    btn.classList.add('dung');
+    document.querySelectorAll('.ans').forEach(function(b){b.disabled=true;});
+    if(!quiz.daSaiCauNay){
+      quiz.dungDau++;
+      state.sao++; luu(); capNhatChip();
+      fb.className='feedback ok';
+      fb.innerHTML=pick(KHEN)+' <b>+1 ⭐</b>';
+      banSao(3);
+    } else {
+      fb.className='feedback ok';
+      fb.innerHTML='Đúng rồi! Con đã tự sửa được — đó mới là học giỏi! 🌟'+
+        '<span class="giai">'+q.giaiThich+'</span>';
+    }
+    $('#btnNext').style.display='inline-block';
+  } else {
+    btn.classList.add('sai'); btn.disabled=true;
+    if(!quiz.daSaiCauNay){
+      quiz.daSaiCauNay=true;
+      if(state.saiBank[state.saiBank.length-1]!==q._gen){state.saiBank.push(q._gen);}
+      if(state.saiBank.length>12)state.saiBank.shift();
+      luu();
+      fb.className='feedback no';
+      fb.innerHTML=pick(DONG_VIEN)+'<span class="giai">💡 '+q.goiY+'</span>';
+    } else {
+      document.querySelectorAll('.ans').forEach(function(b){
+        b.disabled=true;
+        const val=q.dapAn[Number(b.dataset.i)];
+        if(String(val)===String(q.dung))b.classList.add('dung');
+      });
+      fb.className='feedback no';
+      fb.innerHTML='Đáp án đúng là <b>'+q.dung+'</b>. Không sao, lần sau con sẽ nhớ!'+
+        '<span class="giai">'+q.giaiThich+'</span>';
+      $('#btnNext').style.display='inline-block';
+    }
+  }
+}
+function cauTiep(){
+  quiz.viTri++;
+  if(quiz.viTri<quiz.cauHoi.length){ veCauHoi(); }
+  else{ ketThucBai(); }
+}
+function ketThucBai(){
+  const tong=quiz.cauHoi.length, dung=quiz.dungDau;
+  let sao3=1; if(dung>=tong)sao3=3; else if(dung>=Math.ceil(tong*0.6))sao3=2;
+  let loi;
+  if(dung===tong) loi='Xuất sắc! Con làm đúng tất cả ngay lần đầu! Sự kiên trì của con thật tuyệt vời.';
+  else if(sao3===2) loi='Làm tốt lắm! Con đúng '+dung+'/'+tong+' câu ngay lần đầu. Càng luyện càng giỏi!';
+  else loi='Con đã hoàn thành cả bài — riêng việc không bỏ cuộc đã rất đáng khen rồi! Mai mình luyện lại nhé.';
+  if(!quiz.laOnNhanh){
+    const td=state.tienDo[baiHienTai.id]||{sao:0,xong:false};
+    td.xong=true; td.sao=Math.max(td.sao||0,sao3);
+    state.tienDo[baiHienTai.id]=td; luu();
+  }
+  const view=quiz.laOnNhanh?$('#reviewQuizHost'):$('#quizView');
+  view.innerHTML='<div class="finish"><div class="fox-big">🦊🎉</div>'+
+    '<h2>'+(quiz.laOnNhanh?'Ôn tập hoàn thành!':'Hoàn thành bài học!')+'</h2>'+
+    '<div class="saoket">'+'⭐'.repeat(sao3)+'☆'.repeat(3-sao3)+'</div>'+
+    '<p>'+loi+'</p>'+
+    '<div class="row"><button class="again" id="btnLamLai">🔁 Làm lại</button>'+
+    '<button class="home" id="btnVeNha">🗺️ Về bản đồ</button></div></div>';
+  $('#btnLamLai').addEventListener('click',function(){batDauQuiz(quiz.laOnNhanh);});
+  $('#btnVeNha').addEventListener('click',function(){veBanDo();toi('home');});
+  if(sao3===3)banSao(14);else banSao(7);
+}
+
+/* ================== ÔN NHANH ================== */
+function moOnNhanh(){
+  const daXong=Object.keys(state.tienDo).some(function(k){return state.tienDo[k].xong;});
+  $('#theoryView').style.display='none';
+  $('#quizView').style.display='none';
+  toi('lesson');
+  $('#tabLyThuyet').style.display='none';
+  $('#tabLuyenTap').style.display='none';
+  let host=$('#reviewQuizHost');
+  if(!host){host=document.createElement('div');host.id='reviewQuizHost';$('#screen-lesson').appendChild(host);}
+  host.style.display='block';
+  if(!daXong){
+    host.innerHTML='<div class="finish"><div class="fox-big">🦊</div><h2>Chưa có gì để ôn!</h2>'+
+      '<p>Con hãy hoàn thành ít nhất 1 bài học trước, rồi Cáo sẽ chuẩn bị bài ôn cho con nhé.</p>'+
+      '<div class="row"><button class="home" id="btnVeNha2">🗺️ Về bản đồ</button></div></div>';
+    $('#btnVeNha2').addEventListener('click',function(){dongOnNhanh();});
+    return;
+  }
+  batDauQuiz(true);
+}
+function dongOnNhanh(){
+  const host=$('#reviewQuizHost'); if(host)host.style.display='none';
+  $('#tabLyThuyet').style.display='';
+  $('#tabLuyenTap').style.display='';
+  veBanDo(); toi('home');
+}
+
+/* ================== HIỆU ỨNG & NGHỈ GIẢI LAO ================== */
+function banSao(n){
+  const icons=['⭐','🌟','✨','🎈','🎉'];
+  for(let i=0;i<n;i++){
+    const p=document.createElement('span');
+    p.className='confetti-piece';
+    p.textContent=pick(icons);
+    p.style.left=rnd(5,95)+'vw';
+    p.style.animationDuration=(1.4+Math.random()*1.4)+'s';
+    document.body.appendChild(p);
+    setTimeout(function(){p.remove();},3000);
+  }
+}
+let gioBatDau=null, daNhacNghi=false;
+function batDemGio(){
+  if(gioBatDau===null){
+    gioBatDau=Date.now();
+    setInterval(function(){
+      if(!daNhacNghi && Date.now()-gioBatDau > 15*60*1000){
+        daNhacNghi=true;
+        $('#restBanner').classList.add('show');
+      }
+    },30000);
+  }
+}
+
+/* ================== KHỞI ĐỘNG ================== */
+document.addEventListener('DOMContentLoaded',function(){
+  veBanDo();
+  capNhatChip();
+  $('#parentContent').innerHTML=PARENT_HTML;
+  document.querySelectorAll('[data-goto]').forEach(function(b){
+    b.addEventListener('click',function(){
+      if($('#reviewQuizHost'))$('#reviewQuizHost').style.display='none';
+      $('#tabLyThuyet').style.display='';
+      $('#tabLuyenTap').style.display='';
+      veBanDo();
+      toi(b.dataset.goto);
+    });
+  });
+  $('#btnBackTopic').addEventListener('click',function(){
+    const host=$('#reviewQuizHost');
+    if(host&&host.style.display==='block'){dongOnNhanh();return;}
+    moChuDe(cdHienTai.id);
+  });
+  $('#tabLyThuyet').addEventListener('click',function(){chonTab('lyThuyet');});
+  $('#tabLuyenTap').addEventListener('click',function(){
+    if($('#quizView').innerHTML.trim()===''){batDauQuiz(false);}else{chonTab('luyenTap');}
+  });
+  document.querySelectorAll('#tapFilter .filter-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('#tapFilter .filter-btn').forEach(function(x){x.classList.remove('active');});
+      btn.classList.add('active');
+      apDungBoLoc(btn.dataset.tap);
+    });
+  });
+  $('#btnOnNhanh').addEventListener('click',moOnNhanh);
+  $('#btnPhuHuynh').addEventListener('click',function(){toi('parent');});
+  $('#btnRestOk').addEventListener('click',function(){
+    $('#restBanner').classList.remove('show');
+    daNhacNghi=false; gioBatDau=Date.now();
+    toast('Nghỉ ngơi xong, học tiếp thôi! 💪');
+  });
+  if(state.streak>=2)toast('🔥 Chuỗi '+state.streak+' ngày học liên tiếp! Giỏi quá!');
+});
+
+/* ===== Đăng ký Service Worker (chạy như app, dùng được khi mất mạng) ===== */
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('service-worker.js').catch(function(e){
+      console.warn('Không đăng ký được service worker:',e);
+    });
+  });
+}
+
+</script>
+</body>
+</html>
